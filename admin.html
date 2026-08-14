@@ -1,0 +1,2379 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0"
+    >
+
+    <meta
+        name="theme-color"
+        content="#0f172a"
+    >
+
+    <meta
+        name="description"
+        content="Sarah Store - لوحة تحكم الإدارة"
+    >
+
+    <title>Sarah Store | Admin</title>
+
+    <!-- المشروع ملتزم بستة ملفات فقط -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="admin-page">
+
+    <!-- =========================================================
+         شاشة تحميل التطبيق
+    ========================================================== -->
+
+    <div id="appLoader" class="app-loader">
+        <div class="loader-ring">
+            <div class="loader-logo">S</div>
+        </div>
+
+        <h2>Sarah Store</h2>
+        <p>جاري تجهيز لوحة التحكم...</p>
+    </div>
+
+
+    <!-- =========================================================
+         شاشة تسجيل دخول الأدمن
+    ========================================================== -->
+
+    <section id="loginScreen" class="auth-screen hidden">
+
+        <div class="auth-background"></div>
+
+        <div class="auth-card">
+
+            <div class="brand-block">
+
+                <div class="brand-logo">
+                    S
+                </div>
+
+                <h1>Sarah Store</h1>
+
+                <p>
+                    لوحة تحكم الإدارة
+                </p>
+
+            </div>
+
+
+            <form id="loginForm" autocomplete="on">
+
+                <div class="field-group">
+
+                    <label for="adminEmail">
+                        البريد الإلكتروني
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <span class="input-icon">
+                            ✉
+                        </span>
+
+                        <input
+                            id="adminEmail"
+                            name="email"
+                            type="email"
+                            placeholder="admin@gmail.com"
+                            autocomplete="username"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <div class="field-group">
+
+                    <label for="adminPassword">
+                        كلمة المرور
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <span class="input-icon">
+                            🔒
+                        </span>
+
+                        <input
+                            id="adminPassword"
+                            name="password"
+                            type="password"
+                            placeholder="••••••••"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            id="togglePassword"
+                            class="input-action"
+                            aria-label="إظهار كلمة المرور"
+                        >
+                            👁
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-row">
+
+                    <label class="checkbox-label">
+
+                        <input
+                            id="rememberAdmin"
+                            type="checkbox"
+                            checked
+                        >
+
+                        <span>
+                            تذكر تسجيل الدخول
+                        </span>
+
+                    </label>
+
+                </div>
+
+
+                <button
+                    id="loginButton"
+                    class="primary-button"
+                    type="submit"
+                >
+
+                    <span id="loginButtonText">
+                        تسجيل الدخول
+                    </span>
+
+                    <span
+                        id="loginSpinner"
+                        class="button-spinner hidden"
+                    ></span>
+
+                </button>
+
+
+                <div
+                    id="loginError"
+                    class="alert alert-danger hidden"
+                ></div>
+
+            </form>
+
+
+            <div class="security-note">
+
+                <span>🔐</span>
+
+                <span>
+                    هذه المنطقة مخصصة للمستخدمين المصرح لهم فقط.
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================================
+         التطبيق الرئيسي
+    ========================================================== -->
+
+    <main id="adminApp" class="admin-app hidden">
+
+
+        <!-- =====================================================
+             Sidebar
+        ====================================================== -->
+
+        <aside id="adminSidebar" class="admin-sidebar">
+
+            <div class="sidebar-brand">
+
+                <div class="brand-logo small">
+                    S
+                </div>
+
+                <div>
+
+                    <strong>
+                        Sarah Store
+                    </strong>
+
+                    <span>
+                        Administration
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <nav class="sidebar-navigation">
+
+                <button
+                    class="nav-item active"
+                    data-page="dashboard"
+                >
+                    <span>⌂</span>
+                    <span>الرئيسية</span>
+                </button>
+
+
+                <button
+                    class="nav-item"
+                    data-page="products"
+                >
+                    <span>▣</span>
+                    <span>المنتجات</span>
+                </button>
+
+
+                <button
+                    class="nav-item"
+                    data-page="categories"
+                >
+                    <span>▦</span>
+                    <span>الأقسام</span>
+                </button>
+
+
+                <button
+                    class="nav-item"
+                    data-page="inventory"
+                >
+                    <span>◫</span>
+                    <span>المخزون</span>
+                </button>
+
+
+                <button
+                    class="nav-item"
+                    data-page="branches"
+                >
+                    <span>⌖</span>
+                    <span>الفروع</span>
+                </button>
+
+
+                <button
+                    class="nav-item"
+                    data-page="offers"
+                >
+                    <span>％</span>
+                    <span>العروض</span>
+                </button>
+
+
+                <button
+                    class="nav-item"
+                    data-page="comments"
+                >
+                    <span>☷</span>
+                    <span>التعليقات</span>
+                </button>
+
+
+                <button
+                    class="nav-item"
+                    data-page="notifications"
+                >
+                    <span>♢</span>
+                    <span>الإشعارات</span>
+                </button>
+
+
+                <button
+                    class="nav-item"
+                    data-page="invoices"
+                >
+                    <span>▤</span>
+                    <span>الفواتير</span>
+                </button>
+
+
+                <button
+                    class="nav-item"
+                    data-page="reports"
+                >
+                    <span>▥</span>
+                    <span>التقارير</span>
+                </button>
+
+
+                <button
+                    class="nav-item"
+                    data-page="store"
+                >
+                    <span>⚙</span>
+                    <span>بيانات المحل</span>
+                </button>
+
+
+                <button
+                    class="nav-item"
+                    data-page="settings"
+                >
+                    <span>◉</span>
+                    <span>الإعدادات</span>
+                </button>
+
+            </nav>
+
+
+            <div class="sidebar-footer">
+
+                <button
+                    id="logoutButton"
+                    class="logout-button"
+                >
+                    <span>↪</span>
+                    <span>تسجيل الخروج</span>
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- =====================================================
+             Mobile Overlay
+        ====================================================== -->
+
+        <div
+            id="sidebarOverlay"
+            class="sidebar-overlay hidden"
+        ></div>
+
+
+        <!-- =====================================================
+             Main Content
+        ====================================================== -->
+
+        <section class="admin-content">
+
+
+            <!-- =================================================
+                 Top Bar
+            ================================================== -->
+
+            <header class="admin-topbar">
+
+                <div class="topbar-start">
+
+                    <button
+                        id="menuButton"
+                        class="icon-button mobile-only"
+                        aria-label="فتح القائمة"
+                    >
+                        ☰
+                    </button>
+
+
+                    <div>
+
+                        <span class="topbar-small">
+                            مرحباً بك
+                        </span>
+
+                        <h2 id="pageTitle">
+                            لوحة التحكم
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <div class="topbar-actions">
+
+                    <button
+                        id="notificationButton"
+                        class="icon-button notification-button"
+                        aria-label="الإشعارات"
+                    >
+
+                        ♢
+
+                        <span
+                            id="notificationBadge"
+                            class="notification-badge hidden"
+                        >
+                            0
+                        </span>
+
+                    </button>
+
+
+                    <div class="admin-profile">
+
+                        <div
+                            id="adminAvatar"
+                            class="avatar"
+                        >
+                            A
+                        </div>
+
+                        <div class="profile-info">
+
+                            <strong id="adminName">
+                                Admin
+                            </strong>
+
+                            <span>
+                                مدير النظام
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- =================================================
+                 Pages
+            ================================================== -->
+
+            <div class="page-container">
+
+
+                <!-- =============================================
+                     Dashboard
+                ============================================== -->
+
+                <section
+                    id="page-dashboard"
+                    class="admin-page-section active"
+                >
+
+                    <div class="page-heading">
+
+                        <div>
+
+                            <span class="section-label">
+                                OVERVIEW
+                            </span>
+
+                            <h1>
+                                لوحة التحكم
+                            </h1>
+
+                            <p>
+                                نظرة سريعة على حالة المتجر والأداء.
+                            </p>
+
+                        </div>
+
+
+                        <button
+                            id="refreshDashboard"
+                            class="secondary-button"
+                        >
+                            ↻ تحديث البيانات
+                        </button>
+
+                    </div>
+
+
+                    <div class="stats-grid">
+
+                        <article class="stat-card">
+
+                            <div class="stat-icon">
+                                ▣
+                            </div>
+
+                            <div>
+
+                                <span>
+                                    المنتجات
+                                </span>
+
+                                <strong id="productsCount">
+                                    0
+                                </strong>
+
+                            </div>
+
+                        </article>
+
+
+                        <article class="stat-card">
+
+                            <div class="stat-icon">
+                                ▦
+                            </div>
+
+                            <div>
+
+                                <span>
+                                    الأقسام
+                                </span>
+
+                                <strong id="categoriesCount">
+                                    0
+                                </strong>
+
+                            </div>
+
+                        </article>
+
+
+                        <article class="stat-card">
+
+                            <div class="stat-icon">
+                                ◫
+                            </div>
+
+                            <div>
+
+                                <span>
+                                    المخزون
+                                </span>
+
+                                <strong id="inventoryCount">
+                                    0
+                                </strong>
+
+                            </div>
+
+                        </article>
+
+
+                        <article class="stat-card">
+
+                            <div class="stat-icon">
+                                ▤
+                            </div>
+
+                            <div>
+
+                                <span>
+                                    الفواتير
+                                </span>
+
+                                <strong id="invoicesCount">
+                                    0
+                                </strong>
+
+                            </div>
+
+                        </article>
+
+                    </div>
+
+
+                    <div class="dashboard-grid">
+
+
+                        <article class="dashboard-card">
+
+                            <div class="card-header">
+
+                                <div>
+
+                                    <h3>
+                                        المنتجات الأخيرة
+                                    </h3>
+
+                                    <span>
+                                        أحدث المنتجات المضافة
+                                    </span>
+
+                                </div>
+
+                                <button
+                                    class="text-button"
+                                    data-page-link="products"
+                                >
+                                    عرض الكل
+                                </button>
+
+                            </div>
+
+
+                            <div
+                                id="recentProducts"
+                                class="list-container"
+                            >
+
+                                <div class="empty-state">
+                                    لا توجد منتجات حتى الآن.
+                                </div>
+
+                            </div>
+
+                        </article>
+
+
+                        <article class="dashboard-card">
+
+                            <div class="card-header">
+
+                                <div>
+
+                                    <h3>
+                                        آخر التعليقات
+                                    </h3>
+
+                                    <span>
+                                        تعليقات المستخدمين
+                                    </span>
+
+                                </div>
+
+                                <button
+                                    class="text-button"
+                                    data-page-link="comments"
+                                >
+                                    عرض الكل
+                                </button>
+
+                            </div>
+
+
+                            <div
+                                id="recentComments"
+                                class="list-container"
+                            >
+
+                                <div class="empty-state">
+                                    لا توجد تعليقات حتى الآن.
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                    </div>
+
+
+                    <article class="dashboard-card quick-actions-card">
+
+                        <div class="card-header">
+
+                            <div>
+
+                                <h3>
+                                    إجراءات سريعة
+                                </h3>
+
+                                <span>
+                                    الوصول السريع لأهم وظائف الإدارة
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="quick-actions">
+
+                            <button
+                                class="quick-action"
+                                data-page-link="products"
+                            >
+                                <span>＋</span>
+                                إضافة منتج
+                            </button>
+
+
+                            <button
+                                class="quick-action"
+                                data-page-link="categories"
+                            >
+                                <span>＋</span>
+                                إضافة قسم
+                            </button>
+
+
+                            <button
+                                class="quick-action"
+                                data-page-link="offers"
+                            >
+                                <span>％</span>
+                                إنشاء عرض
+                            </button>
+
+
+                            <button
+                                class="quick-action"
+                                data-page-link="notifications"
+                            >
+                                <span>♢</span>
+                                إرسال إشعار
+                            </button>
+
+                        </div>
+
+                    </article>
+
+                </section>
+
+
+                <!-- =============================================
+                     Products
+                ============================================== -->
+
+                <section
+                    id="page-products"
+                    class="admin-page-section"
+                >
+
+                    <div class="page-heading">
+
+                        <div>
+
+                            <span class="section-label">
+                                CATALOG
+                            </span>
+
+                            <h1>
+                                المنتجات
+                            </h1>
+
+                            <p>
+                                إدارة منتجات المتجر والأسعار والتوفر.
+                            </p>
+
+                        </div>
+
+
+                        <button
+                            id="addProductButton"
+                            class="primary-button compact"
+                        >
+                            ＋ إضافة منتج
+                        </button>
+
+                    </div>
+
+
+                    <div class="toolbar">
+
+                        <div class="search-box">
+
+                            <span>⌕</span>
+
+                            <input
+                                id="productSearch"
+                                type="search"
+                                placeholder="ابحث عن منتج..."
+                            >
+
+                        </div>
+
+
+                        <select id="productAvailabilityFilter">
+
+                            <option value="all">
+                                كل المنتجات
+                            </option>
+
+                            <option value="available">
+                                متوفر
+                            </option>
+
+                            <option value="unavailable">
+                                غير متوفر
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="data-card">
+
+                        <div
+                            id="productsTableContainer"
+                            class="table-container"
+                        >
+
+                            <div class="empty-state">
+                                لا توجد منتجات حتى الآن.
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =============================================
+                     Categories
+                ============================================== -->
+
+                <section
+                    id="page-categories"
+                    class="admin-page-section"
+                >
+
+                    <div class="page-heading">
+
+                        <div>
+
+                            <span class="section-label">
+                                CATALOG
+                            </span>
+
+                            <h1>
+                                الأقسام
+                            </h1>
+
+                            <p>
+                                تنظيم المنتجات داخل أقسام المتجر.
+                            </p>
+
+                        </div>
+
+
+                        <button
+                            id="addCategoryButton"
+                            class="primary-button compact"
+                        >
+                            ＋ إضافة قسم
+                        </button>
+
+                    </div>
+
+
+                    <div
+                        id="categoriesGrid"
+                        class="cards-grid"
+                    >
+
+                        <div class="empty-state">
+                            لا توجد أقسام حتى الآن.
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =============================================
+                     Inventory
+                ============================================== -->
+
+                <section
+                    id="page-inventory"
+                    class="admin-page-section"
+                >
+
+                    <div class="page-heading">
+
+                        <div>
+
+                            <span class="section-label">
+                                STOCK
+                            </span>
+
+                            <h1>
+                                المخزون
+                            </h1>
+
+                            <p>
+                                متابعة الكميات وحالات توفر المنتجات.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="inventory-summary">
+
+                        <div class="summary-box">
+                            <span>إجمالي المنتجات</span>
+                            <strong id="inventoryTotal">0</strong>
+                        </div>
+
+                        <div class="summary-box">
+                            <span>متوفر</span>
+                            <strong id="inventoryAvailable">0</strong>
+                        </div>
+
+                        <div class="summary-box danger">
+                            <span>غير متوفر</span>
+                            <strong id="inventoryUnavailable">0</strong>
+                        </div>
+
+                    </div>
+
+
+                    <div class="data-card">
+
+                        <div
+                            id="inventoryTableContainer"
+                            class="table-container"
+                        >
+
+                            <div class="empty-state">
+                                لا توجد بيانات للمخزون.
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =============================================
+                     Branches
+                ============================================== -->
+
+                <section
+                    id="page-branches"
+                    class="admin-page-section"
+                >
+
+                    <div class="page-heading">
+
+                        <div>
+
+                            <span class="section-label">
+                                LOCATIONS
+                            </span>
+
+                            <h1>
+                                الفروع ونقاط البيع
+                            </h1>
+
+                            <p>
+                                إدارة بيانات الفروع وصور نقاط البيع.
+                            </p>
+
+                        </div>
+
+
+                        <button
+                            id="addBranchButton"
+                            class="primary-button compact"
+                        >
+                            ＋ إضافة فرع
+                        </button>
+
+                    </div>
+
+
+                    <div
+                        id="branchesGrid"
+                        class="cards-grid"
+                    >
+
+                        <div class="empty-state">
+                            لا توجد فروع حتى الآن.
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =============================================
+                     Offers
+                ============================================== -->
+
+                <section
+                    id="page-offers"
+                    class="admin-page-section"
+                >
+
+                    <div class="page-heading">
+
+                        <div>
+
+                            <span class="section-label">
+                                MARKETING
+                            </span>
+
+                            <h1>
+                                العروض
+                            </h1>
+
+                            <p>
+                                إنشاء وإدارة عروض المتجر.
+                            </p>
+
+                        </div>
+
+
+                        <button
+                            id="addOfferButton"
+                            class="primary-button compact"
+                        >
+                            ＋ إضافة عرض
+                        </button>
+
+                    </div>
+
+
+                    <div
+                        id="offersGrid"
+                        class="cards-grid"
+                    >
+
+                        <div class="empty-state">
+                            لا توجد عروض حتى الآن.
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =============================================
+                     Comments
+                ============================================== -->
+
+                <section
+                    id="page-comments"
+                    class="admin-page-section"
+                >
+
+                    <div class="page-heading">
+
+                        <div>
+
+                            <span class="section-label">
+                                COMMUNITY
+                            </span>
+
+                            <h1>
+                                التعليقات
+                            </h1>
+
+                            <p>
+                                مراجعة تعليقات المستخدمين وإدارتها.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div
+                        id="commentsContainer"
+                        class="comments-container"
+                    >
+
+                        <div class="empty-state">
+                            لا توجد تعليقات حتى الآن.
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =============================================
+                     Notifications
+                ============================================== -->
+
+                <section
+                    id="page-notifications"
+                    class="admin-page-section"
+                >
+
+                    <div class="page-heading">
+
+                        <div>
+
+                            <span class="section-label">
+                                COMMUNICATION
+                            </span>
+
+                            <h1>
+                                الإشعارات
+                            </h1>
+
+                            <p>
+                                إرسال إشعارات للمستخدمين ومتابعة سجلها.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-card">
+
+                        <form id="notificationForm">
+
+                            <div class="form-grid">
+
+                                <div class="field-group">
+
+                                    <label for="notificationTitle">
+                                        عنوان الإشعار
+                                    </label>
+
+                                    <input
+                                        id="notificationTitle"
+                                        type="text"
+                                        placeholder="مثلاً: منتج جديد وصل!"
+                                        required
+                                    >
+
+                                </div>
+
+
+                                <div class="field-group">
+
+                                    <label for="notificationType">
+                                        نوع الإشعار
+                                    </label>
+
+                                    <select id="notificationType">
+
+                                        <option value="general">
+                                            عام
+                                        </option>
+
+                                        <option value="product">
+                                            منتج جديد
+                                        </option>
+
+                                        <option value="offer">
+                                            عرض جديد
+                                        </option>
+
+                                        <option value="availability">
+                                            توفر منتج
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="field-group">
+
+                                <label for="notificationBody">
+                                    نص الإشعار
+                                </label>
+
+                                <textarea
+                                    id="notificationBody"
+                                    rows="5"
+                                    placeholder="اكتب محتوى الإشعار..."
+                                    required
+                                ></textarea>
+
+                            </div>
+
+
+                            <button
+                                class="primary-button"
+                                type="submit"
+                            >
+                                إرسال الإشعار
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =============================================
+                     Invoices
+                ============================================== -->
+
+                <section
+                    id="page-invoices"
+                    class="admin-page-section"
+                >
+
+                    <div class="page-heading">
+
+                        <div>
+
+                            <span class="section-label">
+                                SALES
+                            </span>
+
+                            <h1>
+                                الفواتير
+                            </h1>
+
+                            <p>
+                                إنشاء ومراجعة وطباعة فواتير المبيعات.
+                            </p>
+
+                        </div>
+
+
+                        <button
+                            id="createInvoiceButton"
+                            class="primary-button compact"
+                        >
+                            ＋ فاتورة جديدة
+                        </button>
+
+                    </div>
+
+
+                    <div class="data-card">
+
+                        <div
+                            id="invoicesTableContainer"
+                            class="table-container"
+                        >
+
+                            <div class="empty-state">
+                                لا توجد فواتير حتى الآن.
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =============================================
+                     Reports
+                ============================================== -->
+
+                <section
+                    id="page-reports"
+                    class="admin-page-section"
+                >
+
+                    <div class="page-heading">
+
+                        <div>
+
+                            <span class="section-label">
+                                ANALYTICS
+                            </span>
+
+                            <h1>
+                                التقارير
+                            </h1>
+
+                            <p>
+                                تقارير المبيعات والمخزون وأداء المتجر.
+                            </p>
+
+                        </div>
+
+
+                        <button
+                            id="exportReportButton"
+                            class="secondary-button"
+                        >
+                            تصدير التقرير
+                        </button>
+
+                    </div>
+
+
+                    <div class="report-cards">
+
+                        <div class="report-card">
+
+                            <span>
+                                مبيعات اليوم
+                            </span>
+
+                            <strong id="todaySales">
+                                0
+                            </strong>
+
+                        </div>
+
+
+                        <div class="report-card">
+
+                            <span>
+                                مبيعات الأسبوع
+                            </span>
+
+                            <strong id="weekSales">
+                                0
+                            </strong>
+
+                        </div>
+
+
+                        <div class="report-card">
+
+                            <span>
+                                مبيعات الشهر
+                            </span>
+
+                            <strong id="monthSales">
+                                0
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="chart-card">
+
+                        <div class="card-header">
+
+                            <div>
+
+                                <h3>
+                                    أداء المبيعات
+                                </h3>
+
+                                <span>
+                                    ملخص الفترة الحالية
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div
+                            id="salesChart"
+                            class="chart-placeholder"
+                        >
+                            سيتم عرض الرسم البياني هنا.
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =============================================
+                     Store Information
+                ============================================== -->
+
+                <section
+                    id="page-store"
+                    class="admin-page-section"
+                >
+
+                    <div class="page-heading">
+
+                        <div>
+
+                            <span class="section-label">
+                                STORE
+                            </span>
+
+                            <h1>
+                                بيانات المحل
+                            </h1>
+
+                            <p>
+                                تعديل بيانات وهوية المتجر.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-card">
+
+                        <form id="storeForm">
+
+                            <div class="form-grid">
+
+                                <div class="field-group">
+
+                                    <label for="storeName">
+                                        اسم المحل
+                                    </label>
+
+                                    <input
+                                        id="storeName"
+                                        type="text"
+                                        placeholder="اسم المحل"
+                                    >
+
+                                </div>
+
+
+                                <div class="field-group">
+
+                                    <label for="ownerName">
+                                        اسم صاحب المحل
+                                    </label>
+
+                                    <input
+                                        id="ownerName"
+                                        type="text"
+                                        placeholder="اسم صاحب المحل"
+                                    >
+
+                                </div>
+
+
+                                <div class="field-group">
+
+                                    <label for="storePhone">
+                                        رقم الهاتف
+                                    </label>
+
+                                    <input
+                                        id="storePhone"
+                                        type="tel"
+                                        placeholder="رقم الهاتف"
+                                    >
+
+                                </div>
+
+
+                                <div class="field-group">
+
+                                    <label for="storeWhatsapp">
+                                        واتساب
+                                    </label>
+
+                                    <input
+                                        id="storeWhatsapp"
+                                        type="tel"
+                                        placeholder="رقم الواتساب"
+                                    >
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="field-group">
+
+                                <label for="storeAddress">
+                                    العنوان
+                                </label>
+
+                                <input
+                                    id="storeAddress"
+                                    type="text"
+                                    placeholder="عنوان المحل"
+                                >
+
+                            </div>
+
+
+                            <div class="field-group">
+
+                                <label for="storeDescription">
+                                    وصف المحل
+                                </label>
+
+                                <textarea
+                                    id="storeDescription"
+                                    rows="5"
+                                    placeholder="اكتب وصف المحل..."
+                                ></textarea>
+
+                            </div>
+
+
+                            <button
+                                class="primary-button"
+                                type="submit"
+                            >
+                                حفظ بيانات المحل
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =============================================
+                     Settings
+                ============================================== -->
+
+                <section
+                    id="page-settings"
+                    class="admin-page-section"
+                >
+
+                    <div class="page-heading">
+
+                        <div>
+
+                            <span class="section-label">
+                                SYSTEM
+                            </span>
+
+                            <h1>
+                                الإعدادات
+                            </h1>
+
+                            <p>
+                                إعدادات تشغيل وإدارة التطبيق.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="settings-list">
+
+                        <div class="setting-item">
+
+                            <div>
+
+                                <strong>
+                                    الإشعارات
+                                </strong>
+
+                                <span>
+                                    السماح بإرسال الإشعارات للمستخدمين.
+                                </span>
+
+                            </div>
+
+                            <label class="switch">
+
+                                <input
+                                    id="notificationsEnabled"
+                                    type="checkbox"
+                                    checked
+                                >
+
+                                <span class="slider"></span>
+
+                            </label>
+
+                        </div>
+
+
+                        <div class="setting-item">
+
+                            <div>
+
+                                <strong>
+                                    التعليقات
+                                </strong>
+
+                                <span>
+                                    السماح للمستخدمين بإضافة تعليقات.
+                                </span>
+
+                            </div>
+
+                            <label class="switch">
+
+                                <input
+                                    id="commentsEnabled"
+                                    type="checkbox"
+                                    checked
+                                >
+
+                                <span class="slider"></span>
+
+                            </label>
+
+                        </div>
+
+
+                        <div class="setting-item">
+
+                            <div>
+
+                                <strong>
+                                    وضع الصيانة
+                                </strong>
+
+                                <span>
+                                    إيقاف تطبيق المستخدم مؤقتًا.
+                                </span>
+
+                            </div>
+
+                            <label class="switch">
+
+                                <input
+                                    id="maintenanceMode"
+                                    type="checkbox"
+                                >
+
+                                <span class="slider"></span>
+
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================================================
+         Modal عام
+    ========================================================== -->
+
+    <div
+        id="globalModal"
+        class="modal hidden"
+        role="dialog"
+        aria-modal="true"
+    >
+
+        <div
+            id="modalBackdrop"
+            class="modal-backdrop"
+        ></div>
+
+        <div class="modal-card">
+
+            <button
+                id="closeModal"
+                class="modal-close"
+                aria-label="إغلاق"
+            >
+                ×
+            </button>
+
+            <div id="modalContent"></div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================================
+         Toast Notifications
+    ========================================================== -->
+
+    <div
+        id="toastContainer"
+        class="toast-container"
+        aria-live="polite"
+    ></div>
+
+
+    <!-- =========================================================
+         Firebase
+    ========================================================== -->
+
+    <script type="module" src="firebase.js"></script>
+
+
+    <!-- =========================================================
+         Admin JavaScript
+         مدمج هنا للحفاظ على شرط الستة ملفات
+    ========================================================== -->
+
+    <script type="module">
+
+        /*
+         * Sarah Store Admin
+         * -------------------------------------------------------
+         * هذا الجزء مسؤول عن:
+         *
+         * - التنقل بين صفحات الأدمن
+         * - فتح وإغلاق القائمة في الهاتف
+         * - إظهار وإخفاء كلمة المرور
+         * - إدارة النوافذ المنبثقة
+         * - Toast notifications
+         * - تجهيز واجهة Firebase
+         *
+         * التعامل الفعلي مع Firebase Authentication وFirestore
+         * سيتم توصيله من firebase.js.
+         */
+
+
+        const appLoader =
+            document.getElementById('appLoader');
+
+        const loginScreen =
+            document.getElementById('loginScreen');
+
+        const adminApp =
+            document.getElementById('adminApp');
+
+        const loginForm =
+            document.getElementById('loginForm');
+
+        const loginError =
+            document.getElementById('loginError');
+
+        const loginButton =
+            document.getElementById('loginButton');
+
+        const loginButtonText =
+            document.getElementById('loginButtonText');
+
+        const loginSpinner =
+            document.getElementById('loginSpinner');
+
+        const passwordInput =
+            document.getElementById('adminPassword');
+
+        const togglePassword =
+            document.getElementById('togglePassword');
+
+        const sidebar =
+            document.getElementById('adminSidebar');
+
+        const overlay =
+            document.getElementById('sidebarOverlay');
+
+        const menuButton =
+            document.getElementById('menuButton');
+
+        const pageTitle =
+            document.getElementById('pageTitle');
+
+        const modal =
+            document.getElementById('globalModal');
+
+        const modalContent =
+            document.getElementById('modalContent');
+
+        const closeModal =
+            document.getElementById('closeModal');
+
+        const modalBackdrop =
+            document.getElementById('modalBackdrop');
+
+        const toastContainer =
+            document.getElementById('toastContainer');
+
+
+        /*
+         * أسماء الصفحات.
+         */
+
+        const pageNames = {
+
+            dashboard: 'لوحة التحكم',
+
+            products: 'المنتجات',
+
+            categories: 'الأقسام',
+
+            inventory: 'المخزون',
+
+            branches: 'الفروع ونقاط البيع',
+
+            offers: 'العروض',
+
+            comments: 'التعليقات',
+
+            notifications: 'الإشعارات',
+
+            invoices: 'الفواتير',
+
+            reports: 'التقارير',
+
+            store: 'بيانات المحل',
+
+            settings: 'الإعدادات'
+
+        };
+
+
+        /*
+         * إخفاء Loader.
+         */
+
+        function hideLoader() {
+
+            setTimeout(() => {
+
+                appLoader.classList.add('hidden');
+
+                showLogin();
+
+            }, 700);
+
+        }
+
+
+        /*
+         * عرض شاشة تسجيل الدخول.
+         */
+
+        function showLogin() {
+
+            loginScreen.classList.remove('hidden');
+
+            adminApp.classList.add('hidden');
+
+        }
+
+
+        /*
+         * عرض لوحة التحكم.
+         */
+
+        function showAdminApp() {
+
+            loginScreen.classList.add('hidden');
+
+            adminApp.classList.remove('hidden');
+
+        }
+
+
+        /*
+         * حالة تسجيل الدخول.
+         *
+         * مؤقتة حتى نربط Firebase Authentication.
+         */
+
+        function setLoginLoading(isLoading) {
+
+            loginButton.disabled = isLoading;
+
+            loginSpinner.classList.toggle(
+                'hidden',
+                !isLoading
+            );
+
+            loginButtonText.textContent =
+                isLoading
+                    ? 'جاري تسجيل الدخول...'
+                    : 'تسجيل الدخول';
+
+        }
+
+
+        /*
+         * إظهار خطأ تسجيل الدخول.
+         */
+
+        function showLoginError(message) {
+
+            loginError.textContent = message;
+
+            loginError.classList.remove('hidden');
+
+        }
+
+
+        /*
+         * إخفاء خطأ تسجيل الدخول.
+         */
+
+        function hideLoginError() {
+
+            loginError.textContent = '';
+
+            loginError.classList.add('hidden');
+
+        }
+
+
+        /*
+         * إظهار وإخفاء كلمة المرور.
+         */
+
+        togglePassword.addEventListener(
+            'click',
+            () => {
+
+                const isPassword =
+                    passwordInput.type === 'password';
+
+                passwordInput.type =
+                    isPassword
+                        ? 'text'
+                        : 'password';
+
+                togglePassword.textContent =
+                    isPassword
+                        ? '🙈'
+                        : '👁';
+
+            }
+        );
+
+
+        /*
+         * تسجيل الدخول.
+         *
+         * حاليًا نجهز الواجهة فقط.
+         * Firebase Authentication سيتم توصيله من firebase.js.
+         */
+
+        loginForm.addEventListener(
+            'submit',
+            async (event) => {
+
+                event.preventDefault();
+
+                hideLoginError();
+
+                const email =
+                    document
+                        .getElementById('adminEmail')
+                        .value
+                        .trim();
+
+                const password =
+                    passwordInput.value;
+
+                if (!email || !password) {
+
+                    showLoginError(
+                        'من فضلك اكتب البريد الإلكتروني وكلمة المرور.'
+                    );
+
+                    return;
+
+                }
+
+
+                setLoginLoading(true);
+
+
+                try {
+
+                    /*
+                     * هنا سيتم استدعاء:
+                     *
+                     * Firebase Authentication
+                     *
+                     * من firebase.js
+                     */
+
+                    await new Promise(
+                        resolve =>
+                            setTimeout(
+                                resolve,
+                                900
+                            )
+                    );
+
+
+                    /*
+                     * مؤقتًا نفتح الواجهة.
+                     * سيتم استبدال ذلك بالتحقق الحقيقي
+                     * من Firebase في الخطوة التالية.
+                     */
+
+                    showAdminApp();
+
+                    showToast(
+                        'تم فتح لوحة التحكم بنجاح.',
+                        'success'
+                    );
+
+                } catch (error) {
+
+                    console.error(error);
+
+                    showLoginError(
+                        'حدث خطأ أثناء تسجيل الدخول.'
+                    );
+
+                } finally {
+
+                    setLoginLoading(false);
+
+                }
+
+            }
+        );
+
+
+        /*
+         * التنقل بين صفحات الأدمن.
+         */
+
+        function navigateTo(page) {
+
+            if (!pageNames[page]) {
+                return;
+            }
+
+
+            document
+                .querySelectorAll('.admin-page-section')
+                .forEach(section => {
+
+                    section.classList.remove('active');
+
+                });
+
+
+            const target =
+                document.getElementById(
+                    `page-${page}`
+                );
+
+
+            if (target) {
+
+                target.classList.add('active');
+
+            }
+
+
+            document
+                .querySelectorAll('.nav-item')
+                .forEach(item => {
+
+                    item.classList.toggle(
+                        'active',
+                        item.dataset.page === page
+                    );
+
+                });
+
+
+            pageTitle.textContent =
+                pageNames[page];
+
+
+            closeSidebar();
+
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+
+        }
+
+
+        /*
+         * أزرار الـSidebar.
+         */
+
+        document
+            .querySelectorAll('.nav-item')
+            .forEach(item => {
+
+                item.addEventListener(
+                    'click',
+                    () => {
+
+                        navigateTo(
+                            item.dataset.page
+                        );
+
+                    }
+                );
+
+            });
+
+
+        /*
+         * روابط الصفحات الداخلية.
+         */
+
+        document
+            .querySelectorAll('[data-page-link]')
+            .forEach(button => {
+
+                button.addEventListener(
+                    'click',
+                    () => {
+
+                        navigateTo(
+                            button.dataset.pageLink
+                        );
+
+                    }
+                );
+
+            });
+
+
+        /*
+         * فتح القائمة على الهاتف.
+         */
+
+        menuButton.addEventListener(
+            'click',
+            () => {
+
+                sidebar.classList.add('open');
+
+                overlay.classList.remove('hidden');
+
+            }
+        );
+
+
+        /*
+         * إغلاق القائمة.
+         */
+
+        function closeSidebar() {
+
+            sidebar.classList.remove('open');
+
+            overlay.classList.add('hidden');
+
+        }
+
+
+        overlay.addEventListener(
+            'click',
+            closeSidebar
+        );
+
+
+        /*
+         * Modal.
+         */
+
+        function openModal(content) {
+
+            modalContent.innerHTML =
+                content;
+
+            modal.classList.remove('hidden');
+
+            document.body.classList.add(
+                'modal-open'
+            );
+
+        }
+
+
+        function closeGlobalModal() {
+
+            modal.classList.add('hidden');
+
+            modalContent.innerHTML = '';
+
+            document.body.classList.remove(
+                'modal-open'
+            );
+
+        }
+
+
+        closeModal.addEventListener(
+            'click',
+            closeGlobalModal
+        );
+
+
+        modalBackdrop.addEventListener(
+            'click',
+            closeGlobalModal
+        );
+
+
+        /*
+         * Toast.
+         */
+
+        function showToast(
+            message,
+            type = 'info'
+        ) {
+
+            const toast =
+                document.createElement(
+                    'div'
+                );
+
+            toast.className =
+                `toast toast-${type}`;
+
+
+            toast.innerHTML = `
+
+                <div class="toast-icon">
+                    ${type === 'success'
+                        ? '✓'
+                        : type === 'danger'
+                            ? '!'
+                            : 'i'}
+                </div>
+
+                <div class="toast-message">
+                    ${escapeHtml(message)}
+                </div>
+
+                <button
+                    class="toast-close"
+                    type="button"
+                >
+                    ×
+                </button>
+
+            `;
+
+
+            toastContainer.appendChild(
+                toast
+            );
+
+
+            const closeButton =
+                toast.querySelector(
+                    '.toast-close'
+                );
+
+
+            closeButton.addEventListener(
+                'click',
+                () => {
+
+                    removeToast(toast);
+
+                }
+            );
+
+
+            setTimeout(
+                () => {
+
+                    removeToast(toast);
+
+                },
+                4500
+            );
+
+        }
+
+
+        function removeToast(toast) {
+
+            if (!toast) {
+                return;
+            }
+
+
+            toast.classList.add(
+                'toast-removing'
+            );
+
+
+            setTimeout(
+                () => {
+
+                    toast.remove();
+
+                },
+                250
+            );
+
+        }
+
+
+        /*
+         * حماية بسيطة عند إدخال نصوص ديناميكية
+         * في الواجهة.
+         */
+
+        function escapeHtml(value) {
+
+            return String(value)
+                .replaceAll('&', '&amp;')
+                .replaceAll('<', '&lt;')
+                .replaceAll('>', '&gt;')
+                .replaceAll('"', '&quot;')
+                .replaceAll("'", '&#039;');
+
+        }
+
+
+        /*
+         * زر تسجيل الخروج.
+         *
+         * سيتم ربط Firebase signOut في المرحلة القادمة.
+         */
+
+        document
+            .getElementById('logoutButton')
+            .addEventListener(
+                'click',
+                () => {
+
+                    showLogin();
+
+                    showToast(
+                        'تم تسجيل الخروج.',
+                        'info'
+                    );
+
+                }
+            );
+
+
+        /*
+         * زر تحديث Dashboard.
+         */
+
+        document
+            .getElementById('refreshDashboard')
+            .addEventListener(
+                'click',
+                () => {
+
+                    showToast(
+                        'سيتم تحديث البيانات من Firebase.',
+                        'info'
+                    );
+
+                }
+            );
+
+
+        /*
+         * إغلاق الـModal بالـEscape.
+         */
+
+        document.addEventListener(
+            'keydown',
+            event => {
+
+                if (
+                    event.key === 'Escape' &&
+                    !modal.classList.contains('hidden')
+                ) {
+
+                    closeGlobalModal();
+
+                }
+
+            }
+        );
+
+
+        /*
+         * تشغيل التطبيق.
+         */
+
+        hideLoader();
+
+    </script>
+
+</body>
+</html>

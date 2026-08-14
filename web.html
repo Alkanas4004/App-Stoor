@@ -1,0 +1,2435 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#0f172a">
+    <meta
+        name="description"
+        content="Sarah Store Web Application"
+    >
+
+    <title>Sarah Store | Web</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="web-page">
+
+    <!-- =========================
+         Loader
+    ========================== -->
+
+    <div id="webLoader" class="app-loader">
+
+        <div class="loader-ring">
+            <div class="loader-logo">S</div>
+        </div>
+
+        <h2>Sarah Store</h2>
+
+        <p>جاري تجهيز النظام...</p>
+
+    </div>
+
+
+    <!-- =========================
+         App
+    ========================== -->
+
+    <main id="webApp" class="web-app hidden">
+
+        <!-- =====================
+             Top Header
+        ====================== -->
+
+        <header class="web-header">
+
+            <div class="web-brand">
+
+                <div class="brand-logo small">
+                    S
+                </div>
+
+                <div>
+                    <strong id="webStoreName">
+                        Sarah Store
+                    </strong>
+
+                    <span>
+                        Web Application
+                    </span>
+                </div>
+
+            </div>
+
+
+            <div class="web-header-actions">
+
+                <div class="web-search">
+
+                    <span>⌕</span>
+
+                    <input
+                        id="webSearch"
+                        type="search"
+                        placeholder="ابحث عن منتج أو قسم..."
+                    >
+
+                </div>
+
+
+                <button
+                    id="webNotifications"
+                    class="icon-button notification-button"
+                    aria-label="الإشعارات"
+                >
+                    ♢
+                    <span
+                        id="webNotificationBadge"
+                        class="notification-badge hidden"
+                    >
+                        0
+                    </span>
+                </button>
+
+
+                <button
+                    id="webThemeToggle"
+                    class="icon-button"
+                    aria-label="تبديل المظهر"
+                >
+                    ◐
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- =====================
+             Main Navigation
+        ====================== -->
+
+        <nav class="web-navigation">
+
+            <button
+                class="web-nav-item active"
+                data-page="home"
+            >
+                الرئيسية
+            </button>
+
+            <button
+                class="web-nav-item"
+                data-page="products"
+            >
+                المنتجات
+            </button>
+
+            <button
+                class="web-nav-item"
+                data-page="categories"
+            >
+                الأقسام
+            </button>
+
+            <button
+                class="web-nav-item"
+                data-page="offers"
+            >
+                العروض
+            </button>
+
+            <button
+                class="web-nav-item"
+                data-page="branches"
+            >
+                الفروع
+            </button>
+
+            <button
+                class="web-nav-item"
+                data-page="about"
+            >
+                عن المتجر
+            </button>
+
+        </nav>
+
+
+        <!-- =====================
+             Content
+        ====================== -->
+
+        <section class="web-content">
+
+
+            <!-- =================
+                 HOME
+            ================== -->
+
+            <section
+                id="web-page-home"
+                class="web-page-section active"
+            >
+
+                <div class="web-hero">
+
+                    <div class="web-hero-content">
+
+                        <span class="section-label">
+                            SARAH STORE
+                        </span>
+
+                        <h1>
+                            كل ما تحتاجه...
+                            في مكان واحد
+                        </h1>
+
+                        <p>
+                            تصفح المنتجات، العروض، الفروع
+                            وكل جديد بسهولة وسرعة.
+                        </p>
+
+
+                        <div class="hero-actions">
+
+                            <button
+                                class="primary-button compact"
+                                data-web-page="products"
+                            >
+                                تصفح المنتجات
+                            </button>
+
+                            <button
+                                class="secondary-button"
+                                data-web-page="offers"
+                            >
+                                مشاهدة العروض
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="web-hero-art">
+
+                        <div class="hero-orbit orbit-one"></div>
+                        <div class="hero-orbit orbit-two"></div>
+
+                        <div class="hero-logo-center">
+                            S
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Stats -->
+
+                <div class="stats-grid web-stats">
+
+                    <article class="stat-card">
+
+                        <div class="stat-icon">
+                            ▣
+                        </div>
+
+                        <div>
+
+                            <span>
+                                المنتجات
+                            </span>
+
+                            <strong id="webProductsCount">
+                                0
+                            </strong>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="stat-card">
+
+                        <div class="stat-icon">
+                            ▦
+                        </div>
+
+                        <div>
+
+                            <span>
+                                الأقسام
+                            </span>
+
+                            <strong id="webCategoriesCount">
+                                0
+                            </strong>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="stat-card">
+
+                        <div class="stat-icon">
+                            ⌖
+                        </div>
+
+                        <div>
+
+                            <span>
+                                الفروع
+                            </span>
+
+                            <strong id="webBranchesCount">
+                                0
+                            </strong>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="stat-card">
+
+                        <div class="stat-icon">
+                            %
+                        </div>
+
+                        <div>
+
+                            <span>
+                                العروض
+                            </span>
+
+                            <strong id="webOffersCount">
+                                0
+                            </strong>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+
+                <!-- Latest -->
+
+                <div class="web-section-header">
+
+                    <div>
+
+                        <span>
+                            LATEST
+                        </span>
+
+                        <h2>
+                            أحدث المنتجات
+                        </h2>
+
+                    </div>
+
+                    <button
+                        class="text-button"
+                        data-web-page="products"
+                    >
+                        عرض الكل
+                    </button>
+
+                </div>
+
+
+                <div
+                    id="webLatestProducts"
+                    class="products-grid"
+                ></div>
+
+
+                <!-- Offers -->
+
+                <div class="web-section-header">
+
+                    <div>
+
+                        <span>
+                            OFFERS
+                        </span>
+
+                        <h2>
+                            أحدث العروض
+                        </h2>
+
+                    </div>
+
+                    <button
+                        class="text-button"
+                        data-web-page="offers"
+                    >
+                        كل العروض
+                    </button>
+
+                </div>
+
+
+                <div
+                    id="webOffers"
+                    class="offers-grid"
+                ></div>
+
+            </section>
+
+
+            <!-- =================
+                 PRODUCTS
+            ================== -->
+
+            <section
+                id="web-page-products"
+                class="web-page-section"
+            >
+
+                <div class="page-heading">
+
+                    <div>
+
+                        <span class="section-label">
+                            CATALOG
+                        </span>
+
+                        <h1>
+                            المنتجات
+                        </h1>
+
+                        <p>
+                            جميع المنتجات المتاحة في المتجر.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="toolbar">
+
+                    <div class="search-box">
+
+                        <span>⌕</span>
+
+                        <input
+                            id="webProductSearch"
+                            type="search"
+                            placeholder="ابحث عن منتج..."
+                        >
+
+                    </div>
+
+
+                    <select id="webCategoryFilter">
+
+                        <option value="all">
+                            كل الأقسام
+                        </option>
+
+                    </select>
+
+
+                    <select id="webSort">
+
+                        <option value="newest">
+                            الأحدث
+                        </option>
+
+                        <option value="price_low">
+                            الأقل سعراً
+                        </option>
+
+                        <option value="price_high">
+                            الأعلى سعراً
+                        </option>
+
+                        <option value="popular">
+                            الأكثر مشاهدة
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div
+                    id="webProductsGrid"
+                    class="products-grid web-products-grid"
+                ></div>
+
+            </section>
+
+
+            <!-- =================
+                 CATEGORIES
+            ================== -->
+
+            <section
+                id="web-page-categories"
+                class="web-page-section"
+            >
+
+                <div class="page-heading">
+
+                    <div>
+
+                        <span class="section-label">
+                            CATEGORIES
+                        </span>
+
+                        <h1>
+                            الأقسام
+                        </h1>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    id="webCategoriesGrid"
+                    class="cards-grid"
+                ></div>
+
+            </section>
+
+
+            <!-- =================
+                 OFFERS
+            ================== -->
+
+            <section
+                id="web-page-offers"
+                class="web-page-section"
+            >
+
+                <div class="page-heading">
+
+                    <div>
+
+                        <span class="section-label">
+                            PROMOTIONS
+                        </span>
+
+                        <h1>
+                            العروض
+                        </h1>
+
+                        <p>
+                            أحدث الخصومات والعروض.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    id="webAllOffers"
+                    class="offers-grid"
+                ></div>
+
+            </section>
+
+
+            <!-- =================
+                 BRANCHES
+            ================== -->
+
+            <section
+                id="web-page-branches"
+                class="web-page-section"
+            >
+
+                <div class="page-heading">
+
+                    <div>
+
+                        <span class="section-label">
+                            LOCATIONS
+                        </span>
+
+                        <h1>
+                            فروعنا
+                        </h1>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    id="webBranchesGrid"
+                    class="cards-grid"
+                ></div>
+
+            </section>
+
+
+            <!-- =================
+                 ABOUT
+            ================== -->
+
+            <section
+                id="web-page-about"
+                class="web-page-section"
+            >
+
+                <div class="page-heading">
+
+                    <div>
+
+                        <span class="section-label">
+                            ABOUT
+                        </span>
+
+                        <h1>
+                            عن المتجر
+                        </h1>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    id="webAbout"
+                    class="about-store-card"
+                ></div>
+
+            </section>
+
+        </section>
+
+
+        <!-- =====================
+             Footer
+        ====================== -->
+
+        <footer class="web-footer">
+
+            <div>
+
+                <strong>
+                    Sarah Store
+                </strong>
+
+                <p>
+                    تجربة رقمية عصرية وسريعة.
+                </p>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <button data-web-page="home">
+                    الرئيسية
+                </button>
+
+                <button data-web-page="products">
+                    المنتجات
+                </button>
+
+                <button data-web-page="offers">
+                    العروض
+                </button>
+
+                <button data-web-page="branches">
+                    الفروع
+                </button>
+
+            </div>
+
+        </footer>
+
+    </main>
+
+
+    <!-- =========================
+         Product Modal
+    ========================== -->
+
+    <div
+        id="webProductModal"
+        class="modal hidden"
+        role="dialog"
+        aria-modal="true"
+    >
+
+        <div
+            class="modal-backdrop"
+            id="webModalBackdrop"
+        ></div>
+
+        <div class="modal-card web-product-modal">
+
+            <button
+                id="closeWebProductModal"
+                class="modal-close"
+                aria-label="إغلاق"
+            >
+                ×
+            </button>
+
+            <div id="webProductModalContent"></div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         Toast
+    ========================== -->
+
+    <div
+        id="webToastContainer"
+        class="toast-container"
+        aria-live="polite"
+    ></div>
+
+
+    <!-- =========================
+         Firebase
+    ========================== -->
+
+    <script type="module" src="firebase.js"></script>
+
+
+    <!-- =========================
+         Web Application
+    ========================== -->
+
+    <script type="module">
+
+        const state = {
+
+            products: [],
+
+            categories: [],
+
+            offers: [],
+
+            branches: [],
+
+            store: {},
+
+            sort: 'newest',
+
+            search: '',
+
+            category: 'all',
+
+            dark: false
+
+        };
+
+
+        let API = null;
+
+
+        function escapeHtml(value) {
+
+            return String(value ?? '')
+                .replaceAll('&', '&amp;')
+                .replaceAll('<', '&lt;')
+                .replaceAll('>', '&gt;')
+                .replaceAll('"', '&quot;')
+                .replaceAll("'", '&#039;');
+
+        }
+
+
+        function getTimestamp(value) {
+
+            if (!value) {
+                return 0;
+            }
+
+            if (
+                typeof value.toMillis === 'function'
+            ) {
+                return value.toMillis();
+            }
+
+            if (value.seconds) {
+                return Number(value.seconds) * 1000;
+            }
+
+            const date =
+                new Date(value).getTime();
+
+            return Number.isNaN(date)
+                ? 0
+                : date;
+
+        }
+
+
+        function getPrice(product) {
+
+            if (
+                Number(product.discountPrice || 0) > 0
+            ) {
+                return Number(
+                    product.discountPrice
+                );
+            }
+
+            return Number(
+                product.price || 0
+            );
+
+        }
+
+
+        function formatPrice(value) {
+
+            return new Intl.NumberFormat(
+                'ar-EG',
+                {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2
+                }
+            ).format(
+                Number(value || 0)
+            ) + ' ج.م';
+
+        }
+
+
+        /* =========================================
+           Navigation
+        ========================================== */
+
+        function navigate(page) {
+
+            document
+                .querySelectorAll(
+                    '.web-page-section'
+                )
+                .forEach(
+                    section => {
+                        section.classList.remove(
+                            'active'
+                        );
+                    }
+                );
+
+
+            const target =
+                document.getElementById(
+                    `web-page-${page}`
+                );
+
+
+            if (target) {
+                target.classList.add(
+                    'active'
+                );
+            }
+
+
+            document
+                .querySelectorAll(
+                    '.web-nav-item'
+                )
+                .forEach(
+                    button => {
+
+                        button.classList.toggle(
+                            'active',
+                            button.dataset.page === page
+                        );
+
+                    }
+                );
+
+
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+
+        }
+
+
+        document
+            .querySelectorAll(
+                '[data-web-page]'
+            )
+            .forEach(
+                button => {
+
+                    button.addEventListener(
+                        'click',
+                        () => {
+
+                            navigate(
+                                button.dataset.webPage
+                            );
+
+                        }
+                    );
+
+                }
+            );
+
+
+        document
+            .querySelectorAll(
+                '.web-nav-item'
+            )
+            .forEach(
+                button => {
+
+                    button.addEventListener(
+                        'click',
+                        () => {
+
+                            navigate(
+                                button.dataset.page
+                            );
+
+                        }
+                    );
+
+                }
+            );
+
+
+        /* =========================================
+           Load data
+        ========================================== */
+
+        async function loadData() {
+
+            API =
+                window.SarahStoreFirebase;
+
+
+            if (!API) {
+                throw new Error(
+                    'Firebase غير جاهز.'
+                );
+            }
+
+
+            const [
+                products,
+                categories,
+                offers,
+                branches,
+                store
+            ] = await Promise.all([
+
+                API.getProducts(),
+
+                API.getCategories(),
+
+                API.getOffers(),
+
+                API.getBranches(),
+
+                API.getStoreInfo()
+
+            ]);
+
+
+            state.products =
+                products || [];
+
+            state.categories =
+                categories || [];
+
+            state.offers =
+                offers || [];
+
+            state.branches =
+                branches || [];
+
+            state.store =
+                store || {};
+
+
+            renderStore();
+
+            renderStats();
+
+            renderLatestProducts();
+
+            renderOffers();
+
+            renderAllProducts();
+
+            renderCategories();
+
+            renderBranches();
+
+        }
+
+
+        /* =========================================
+           Store
+        ========================================== */
+
+        function renderStore() {
+
+            const name =
+                state.store.storeName ||
+                'Sarah Store';
+
+
+            document.getElementById(
+                'webStoreName'
+            ).textContent =
+                name;
+
+
+            const about =
+                document.getElementById(
+                    'webAbout'
+                );
+
+
+            about.innerHTML = `
+
+                <div class="about-logo">
+
+                    ${
+                        state.store.logo
+                            ? `
+                                <img
+                                    src="${escapeHtml(state.store.logo)}"
+                                    alt="${escapeHtml(name)}"
+                                >
+                              `
+                            : `
+                                <div class="brand-logo">
+                                    S
+                                </div>
+                              `
+                    }
+
+                </div>
+
+
+                <h2>
+                    ${escapeHtml(name)}
+                </h2>
+
+
+                <p>
+                    ${escapeHtml(
+                        state.store.description ||
+                        'مرحباً بك في Sarah Store.'
+                    )}
+                </p>
+
+
+                <div class="about-details">
+
+                    ${
+                        state.store.address
+                            ? `
+                                <a
+                                    href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(state.store.address)}"
+                                    target="_blank"
+                                    rel="noopener"
+                                >
+                                    📍
+                                    ${escapeHtml(
+                                        state.store.address
+                                    )}
+                                </a>
+                              `
+                            : ''
+                    }
+
+
+                    ${
+                        state.store.phone
+                            ? `
+                                <a
+                                    href="tel:${escapeHtml(
+                                        state.store.phone
+                                    )}"
+                                >
+                                    ☎
+                                    ${escapeHtml(
+                                        state.store.phone
+                                    )}
+                                </a>
+                              `
+                            : ''
+                    }
+
+
+                    ${
+                        state.store.whatsapp
+                            ? `
+                                <a
+                                    href="https://wa.me/${String(
+                                        state.store.whatsapp
+                                    ).replace(
+                                        /[^\d]/g,
+                                        ''
+                                    )}"
+                                    target="_blank"
+                                    rel="noopener"
+                                >
+                                    واتساب
+                                </a>
+                              `
+                            : ''
+                    }
+
+                </div>
+
+            `;
+
+        }
+
+
+        /* =========================================
+           Stats
+        ========================================== */
+
+        function renderStats() {
+
+            document.getElementById(
+                'webProductsCount'
+            ).textContent =
+                state.products.length;
+
+
+            document.getElementById(
+                'webCategoriesCount'
+            ).textContent =
+                state.categories.length;
+
+
+            document.getElementById(
+                'webBranchesCount'
+            ).textContent =
+                state.branches.length;
+
+
+            document.getElementById(
+                'webOffersCount'
+            ).textContent =
+                state.offers.length;
+
+        }
+
+
+        /* =========================================
+           Product card
+        ========================================== */
+
+        function productTemplate(
+            product
+        ) {
+
+            const image =
+                product.images?.[0] || '';
+
+
+            return `
+
+                <article
+                    class="product-card"
+                    data-product-id="${escapeHtml(
+                        product.id
+                    )}"
+                >
+
+                    <div class="product-image">
+
+                        ${
+                            image
+                                ? `
+                                    <img
+                                        src="${escapeHtml(
+                                            image
+                                        )}"
+                                        alt="${escapeHtml(
+                                            product.name
+                                        )}"
+                                        loading="lazy"
+                                    >
+                                  `
+                                : `
+                                    <div class="product-image-placeholder">
+                                        S
+                                    </div>
+                                  `
+                        }
+
+
+                        ${
+                            product.isNew
+                                ? `
+                                    <span class="product-badge new">
+                                        جديد
+                                    </span>
+                                  `
+                                : ''
+                        }
+
+                    </div>
+
+
+                    <div class="product-content">
+
+                        <h3>
+                            ${escapeHtml(
+                                product.name
+                            )}
+                        </h3>
+
+
+                        <p class="product-description">
+                            ${escapeHtml(
+                                String(
+                                    product.description || ''
+                                ).slice(
+                                    0,
+                                    80
+                                )
+                            )}
+                        </p>
+
+
+                        <div class="product-price-row">
+
+                            <strong>
+                                ${formatPrice(
+                                    getPrice(product)
+                                )}
+                            </strong>
+
+                        </div>
+
+
+                        ${
+                            product.isAvailable === false
+                                ? `
+                                    <div class="product-status">
+                                        <span class="unavailable">
+                                            غير متوفر
+                                        </span>
+                                    </div>
+                                  `
+                                : ''
+                        }
+
+                    </div>
+
+                </article>
+
+            `;
+
+        }
+
+
+        function bindProducts(container) {
+
+            container
+                .querySelectorAll(
+                    '[data-product-id]'
+                )
+                .forEach(
+                    card => {
+
+                        card.addEventListener(
+                            'click',
+                            () => {
+
+                                openProduct(
+                                    card.dataset.productId
+                                );
+
+                            }
+                        );
+
+                    }
+                );
+
+        }
+
+
+        function renderLatestProducts() {
+
+            const container =
+                document.getElementById(
+                    'webLatestProducts'
+                );
+
+
+            const products =
+                [...state.products]
+                    .filter(
+                        item =>
+                            item.isAvailable !== false
+                    )
+                    .sort(
+                        (a, b) =>
+                            getTimestamp(
+                                b.createdAt
+                            ) -
+                            getTimestamp(
+                                a.createdAt
+                            )
+                    )
+                    .slice(0, 8);
+
+
+            if (!products.length) {
+
+                container.innerHTML = `
+                    <div class="empty-state">
+                        لا توجد منتجات حالياً.
+                    </div>
+                `;
+
+                return;
+
+            }
+
+
+            container.innerHTML =
+                products
+                    .map(
+                        productTemplate
+                    )
+                    .join('');
+
+
+            bindProducts(
+                container
+            );
+
+        }
+
+
+        /* =========================================
+           Products page
+        ========================================== */
+
+        function renderAllProducts() {
+
+            const container =
+                document.getElementById(
+                    'webProductsGrid'
+                );
+
+
+            let products =
+                [...state.products];
+
+
+            if (
+                state.category !== 'all'
+            ) {
+
+                products =
+                    products.filter(
+                        item =>
+                            item.categoryId ===
+                            state.category
+                    );
+
+            }
+
+
+            if (state.search) {
+
+                const query =
+                    state.search
+                        .trim()
+                        .toLowerCase();
+
+
+                products =
+                    products.filter(
+                        item =>
+
+                            String(
+                                item.name || ''
+                            )
+                            .toLowerCase()
+                            .includes(query)
+
+                            ||
+
+                            String(
+                                item.description || ''
+                            )
+                            .toLowerCase()
+                            .includes(query)
+
+                    );
+
+            }
+
+
+            products.sort(
+                (a, b) => {
+
+                    switch (
+                        state.sort
+                    ) {
+
+                        case 'price_low':
+
+                            return (
+                                getPrice(a) -
+                                getPrice(b)
+                            );
+
+                        case 'price_high':
+
+                            return (
+                                getPrice(b) -
+                                getPrice(a)
+                            );
+
+                        case 'popular':
+
+                            return (
+                                Number(
+                                    b.views || 0
+                                ) -
+                                Number(
+                                    a.views || 0
+                                )
+                            );
+
+                        default:
+
+                            return (
+                                getTimestamp(
+                                    b.createdAt
+                                ) -
+                                getTimestamp(
+                                    a.createdAt
+                                )
+                            );
+
+                    }
+
+                }
+            );
+
+
+            if (!products.length) {
+
+                container.innerHTML = `
+                    <div class="empty-state">
+                        لا توجد نتائج.
+                    </div>
+                `;
+
+                return;
+
+            }
+
+
+            container.innerHTML =
+                products
+                    .map(
+                        productTemplate
+                    )
+                    .join('');
+
+
+            bindProducts(
+                container
+            );
+
+        }
+
+
+        /* =========================================
+           Categories
+        ========================================== */
+
+        function renderCategories() {
+
+            const filter =
+                document.getElementById(
+                    'webCategoryFilter'
+                );
+
+
+            filter.innerHTML = `
+
+                <option value="all">
+                    كل الأقسام
+                </option>
+
+                ${
+                    state.categories
+                        .map(
+                            category =>
+                                `
+                                    <option
+                                        value="${escapeHtml(
+                                            category.id
+                                        )}"
+                                    >
+                                        ${escapeHtml(
+                                            category.name
+                                        )}
+                                    </option>
+                                `
+                        )
+                        .join('')
+                }
+
+            `;
+
+
+            const grid =
+                document.getElementById(
+                    'webCategoriesGrid'
+                );
+
+
+            if (!state.categories.length) {
+
+                grid.innerHTML = `
+                    <div class="empty-state">
+                        لا توجد أقسام.
+                    </div>
+                `;
+
+                return;
+
+            }
+
+
+            grid.innerHTML =
+                state.categories
+                    .map(
+                        category =>
+                            `
+
+                                <article
+                                    class="category-card"
+                                    data-category-id="${escapeHtml(
+                                        category.id
+                                    )}"
+                                >
+
+                                    <div class="category-card-image">
+
+                                        ${
+                                            category.image
+                                                ? `
+                                                    <img
+                                                        src="${escapeHtml(
+                                                            category.image
+                                                        )}"
+                                                        alt="${escapeHtml(
+                                                            category.name
+                                                        )}"
+                                                        loading="lazy"
+                                                    >
+                                                  `
+                                                : `
+                                                    <span>
+                                                        ▦
+                                                    </span>
+                                                  `
+                                        }
+
+                                    </div>
+
+
+                                    <div class="category-card-content">
+
+                                        <h3>
+                                            ${escapeHtml(
+                                                category.name
+                                            )}
+                                        </h3>
+
+                                        <p>
+                                            ${escapeHtml(
+                                                category.description || ''
+                                            )}
+                                        </p>
+
+                                    </div>
+
+                                </article>
+
+                            `
+                    )
+                    .join('');
+
+
+            grid
+                .querySelectorAll(
+                    '[data-category-id]'
+                )
+                .forEach(
+                    card => {
+
+                        card.addEventListener(
+                            'click',
+                            () => {
+
+                                state.category =
+                                    card.dataset.categoryId;
+
+                                filter.value =
+                                    state.category;
+
+                                navigate(
+                                    'products'
+                                );
+
+                                renderAllProducts();
+
+                            }
+                        );
+
+                    }
+                );
+
+        }
+
+
+        /* =========================================
+           Offers
+        ========================================== */
+
+        function renderOffers() {
+
+            const containers = [
+
+                document.getElementById(
+                    'webOffers'
+                ),
+
+                document.getElementById(
+                    'webAllOffers'
+                )
+
+            ];
+
+
+            const html =
+                state.offers
+                    .filter(
+                        offer =>
+                            offer.isActive !== false
+                    )
+                    .map(
+                        offer =>
+                            `
+
+                                <article class="offer-card">
+
+                                    <div class="offer-image">
+
+                                        ${
+                                            offer.image
+                                                ? `
+                                                    <img
+                                                        src="${escapeHtml(
+                                                            offer.image
+                                                        )}"
+                                                        alt="${escapeHtml(
+                                                            offer.title
+                                                        )}"
+                                                        loading="lazy"
+                                                    >
+                                                  `
+                                                : `
+                                                    <div class="offer-image-placeholder">
+                                                        %
+                                                    </div>
+                                                  `
+                                        }
+
+                                    </div>
+
+
+                                    <div class="offer-content">
+
+                                        <span class="offer-label">
+                                            عرض خاص
+                                        </span>
+
+                                        <h3>
+                                            ${escapeHtml(
+                                                offer.title
+                                            )}
+                                        </h3>
+
+                                        <p>
+                                            ${escapeHtml(
+                                                offer.description || ''
+                                            )}
+                                        </p>
+
+                                    </div>
+
+                                </article>
+
+                            `
+                    )
+                    .join('');
+
+
+            containers.forEach(
+                container => {
+
+                    if (!container) {
+                        return;
+                    }
+
+
+                    container.innerHTML =
+                        html ||
+                        `
+                            <div class="empty-state">
+                                لا توجد عروض حالياً.
+                            </div>
+                        `;
+
+                }
+            );
+
+        }
+
+
+        /* =========================================
+           Branches
+        ========================================== */
+
+        function renderBranches() {
+
+            const grid =
+                document.getElementById(
+                    'webBranchesGrid'
+                );
+
+
+            if (!state.branches.length) {
+
+                grid.innerHTML = `
+                    <div class="empty-state">
+                        لا توجد فروع حالياً.
+                    </div>
+                `;
+
+                return;
+
+            }
+
+
+            grid.innerHTML =
+                state.branches
+                    .filter(
+                        item =>
+                            item.isActive !== false
+                    )
+                    .map(
+                        branch =>
+                            `
+
+                                <article class="branch-card">
+
+                                    <div class="branch-image">
+
+                                        ${
+                                            branch.images?.[0]
+                                                ? `
+                                                    <img
+                                                        src="${escapeHtml(
+                                                            branch.images[0]
+                                                        )}"
+                                                        alt="${escapeHtml(
+                                                            branch.name
+                                                        )}"
+                                                        loading="lazy"
+                                                    >
+                                                  `
+                                                : `
+                                                    <div class="branch-placeholder">
+                                                        ⌖
+                                                    </div>
+                                                  `
+                                        }
+
+                                    </div>
+
+
+                                    <div class="branch-content">
+
+                                        <h3>
+                                            ${escapeHtml(
+                                                branch.name
+                                            )}
+                                        </h3>
+
+
+                                        ${
+                                            branch.description
+                                                ? `
+                                                    <p>
+                                                        ${escapeHtml(
+                                                            branch.description
+                                                        )}
+                                                    </p>
+                                                  `
+                                                : ''
+                                        }
+
+
+                                        ${
+                                            branch.address
+                                                ? `
+                                                    <a
+                                                        href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                                                            branch.address
+                                                        )}"
+                                                        target="_blank"
+                                                        rel="noopener"
+                                                    >
+                                                        📍
+                                                        ${escapeHtml(
+                                                            branch.address
+                                                        )}
+                                                    </a>
+                                                  `
+                                                : ''
+                                        }
+
+
+                                        ${
+                                            branch.phone
+                                                ? `
+                                                    <a
+                                                        href="tel:${escapeHtml(
+                                                            branch.phone
+                                                        )}"
+                                                    >
+                                                        ☎
+                                                        ${escapeHtml(
+                                                            branch.phone
+                                                        )}
+                                                    </a>
+                                                  `
+                                                : ''
+                                        }
+
+                                    </div>
+
+                                </article>
+
+                            `
+                    )
+                    .join('');
+
+        }
+
+
+        /* =========================================
+           Product modal
+        ========================================== */
+
+        function openProduct(
+            productId
+        ) {
+
+            const product =
+                state.products.find(
+                    item =>
+                        item.id ===
+                        productId
+                );
+
+
+            if (!product) {
+                return;
+            }
+
+
+            const modal =
+                document.getElementById(
+                    'webProductModal'
+                );
+
+
+            const content =
+                document.getElementById(
+                    'webProductModalContent'
+                );
+
+
+            const image =
+                product.images?.[0] || '';
+
+
+            content.innerHTML = `
+
+                <div class="details-gallery">
+
+                    <div class="details-main-image">
+
+                        ${
+                            image
+                                ? `
+                                    <img
+                                        src="${escapeHtml(
+                                            image
+                                        )}"
+                                        alt="${escapeHtml(
+                                            product.name
+                                        )}"
+                                    >
+                                  `
+                                : `
+                                    <div class="product-image-placeholder large">
+                                        S
+                                    </div>
+                                  `
+                        }
+
+                    </div>
+
+                </div>
+
+
+                <div class="details-information">
+
+                    <span class="section-label">
+                        PRODUCT
+                    </span>
+
+                    <h1>
+                        ${escapeHtml(
+                            product.name
+                        )}
+                    </h1>
+
+
+                    <div class="details-price">
+
+                        <strong>
+                            ${formatPrice(
+                                getPrice(product)
+                            )}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="details-description">
+
+                        <h3>
+                            الوصف
+                        </h3>
+
+                        <p>
+                            ${escapeHtml(
+                                product.description ||
+                                'لا يوجد وصف.'
+                            )}
+                        </p>
+
+                    </div>
+
+
+                    <div class="details-actions">
+
+                        <button
+                            id="webShareProduct"
+                            class="primary-button"
+                        >
+                            مشاركة المنتج
+                        </button>
+
+                    </div>
+
+                </div>
+
+            `;
+
+
+            document
+                .getElementById(
+                    'webShareProduct'
+                )
+                ?.addEventListener(
+                    'click',
+                    async () => {
+
+                        const text =
+                            `${product.name} - ${formatPrice(
+                                getPrice(product)
+                            )}`;
+
+
+                        try {
+
+                            if (
+                                navigator.share
+                            ) {
+
+                                await navigator.share({
+                                    title:
+                                        product.name,
+                                    text
+                                });
+
+                            } else {
+
+                                await navigator.clipboard.writeText(
+                                    text
+                                );
+
+                                showToast(
+                                    'تم نسخ بيانات المنتج.',
+                                    'success'
+                                );
+
+                            }
+
+                        } catch {}
+
+                    }
+                );
+
+
+            modal.classList.remove(
+                'hidden'
+            );
+
+        }
+
+
+        function closeProductModal() {
+
+            document
+                .getElementById(
+                    'webProductModal'
+                )
+                .classList.add(
+                    'hidden'
+                );
+
+        }
+
+
+        document
+            .getElementById(
+                'closeWebProductModal'
+            )
+            .addEventListener(
+                'click',
+                closeProductModal
+            );
+
+
+        document
+            .getElementById(
+                'webModalBackdrop'
+            )
+            .addEventListener(
+                'click',
+                closeProductModal
+            );
+
+
+        /* =========================================
+           Search / Filters
+        ========================================== */
+
+        document
+            .getElementById(
+                'webProductSearch'
+            )
+            .addEventListener(
+                'input',
+                event => {
+
+                    state.search =
+                        event.target.value;
+
+                    renderAllProducts();
+
+                }
+            );
+
+
+        document
+            .getElementById(
+                'webCategoryFilter'
+            )
+            .addEventListener(
+                'change',
+                event => {
+
+                    state.category =
+                        event.target.value;
+
+                    renderAllProducts();
+
+                }
+            );
+
+
+        document
+            .getElementById(
+                'webSort'
+            )
+            .addEventListener(
+                'change',
+                event => {
+
+                    state.sort =
+                        event.target.value;
+
+                    renderAllProducts();
+
+                }
+            );
+
+
+        document
+            .getElementById(
+                'webSearch'
+            )
+            .addEventListener(
+                'input',
+                event => {
+
+                    state.search =
+                        event.target.value;
+
+                    navigate(
+                        'products'
+                    );
+
+                    document
+                        .getElementById(
+                            'webProductSearch'
+                        )
+                        .value =
+                        state.search;
+
+                    renderAllProducts();
+
+                }
+            );
+
+
+        /* =========================================
+           Theme
+        ========================================== */
+
+        document
+            .getElementById(
+                'webThemeToggle'
+            )
+            .addEventListener(
+                'click',
+                () => {
+
+                    state.dark =
+                        !state.dark;
+
+
+                    document.body.classList.toggle(
+                        'dark-mode',
+                        state.dark
+                    );
+
+
+                    localStorage.setItem(
+                        'sarah_store_dark_mode',
+                        state.dark
+                            ? '1'
+                            : '0'
+                    );
+
+                }
+            );
+
+
+        function restoreTheme() {
+
+            state.dark =
+                localStorage.getItem(
+                    'sarah_store_dark_mode'
+                ) === '1';
+
+
+            document.body.classList.toggle(
+                'dark-mode',
+                state.dark
+            );
+
+        }
+
+
+        /* =========================================
+           Notifications
+        ========================================== */
+
+        async function initializeNotifications() {
+
+            if (!API) {
+                return;
+            }
+
+
+            try {
+
+                const notifications =
+                    await API.getCollectionData(
+                        'notifications',
+                        {
+                            orderField:
+                                'createdAt',
+                            orderDirection:
+                                'desc',
+                            limitCount:
+                                20
+                        }
+                    );
+
+
+                const count =
+                    notifications?.length || 0;
+
+
+                const badge =
+                    document.getElementById(
+                        'webNotificationBadge'
+                    );
+
+
+                badge.textContent =
+                    String(count);
+
+
+                badge.classList.toggle(
+                    'hidden',
+                    count === 0
+                );
+
+
+            } catch (
+                error
+            ) {
+
+                console.warn(
+                    'Notification load failed',
+                    error
+                );
+
+            }
+
+        }
+
+
+        document
+            .getElementById(
+                'webNotifications'
+            )
+            .addEventListener(
+                'click',
+                async () => {
+
+                    await initializeNotifications();
+
+                    showToast(
+                        'تم تحديث الإشعارات.',
+                        'success'
+                    );
+
+                }
+            );
+
+
+        /* =========================================
+           Toast
+        ========================================== */
+
+        function showToast(
+            message,
+            type = 'info'
+        ) {
+
+            const container =
+                document.getElementById(
+                    'webToastContainer'
+                );
+
+
+            const toast =
+                document.createElement(
+                    'div'
+                );
+
+
+            toast.className =
+                `toast toast-${type}`;
+
+
+            toast.innerHTML = `
+
+                <div class="toast-icon">
+                    ${
+                        type === 'success'
+                            ? '✓'
+                            : type === 'danger'
+                                ? '!'
+                                : 'i'
+                    }
+                </div>
+
+                <div class="toast-message">
+                    ${escapeHtml(message)}
+                </div>
+
+            `;
+
+
+            container.appendChild(
+                toast
+            );
+
+
+            setTimeout(
+                () => {
+
+                    toast.classList.add(
+                        'toast-removing'
+                    );
+
+
+                    setTimeout(
+                        () => toast.remove(),
+                        250
+                    );
+
+                },
+                3500
+            );
+
+        }
+
+
+        /* =========================================
+           Start
+        ========================================== */
+
+        async function start() {
+
+            restoreTheme();
+
+
+            let attempts = 0;
+
+
+            while (
+                !window.SarahStoreFirebase &&
+                attempts < 40
+            ) {
+
+                await new Promise(
+                    resolve =>
+                        setTimeout(
+                            resolve,
+                            100
+                        )
+                );
+
+
+                attempts++;
+
+            }
+
+
+            try {
+
+                await loadData();
+
+                await initializeNotifications();
+
+
+            } catch (
+                error
+            ) {
+
+                console.error(
+                    error
+                );
+
+
+                showToast(
+                    'تعذر تحميل بيانات الموقع.',
+                    'danger'
+                );
+
+            }
+
+
+            await new Promise(
+                resolve =>
+                    setTimeout(
+                        resolve,
+                        700
+                    )
+            );
+
+
+            document
+                .getElementById(
+                    'webLoader'
+                )
+                .classList.add(
+                    'hidden'
+                );
+
+
+            document
+                .getElementById(
+                    'webApp'
+                )
+                .classList.remove(
+                    'hidden'
+                );
+
+        }
+
+
+        window.addEventListener(
+            'DOMContentLoaded',
+            start
+        );
+
+    </script>
+
+</body>
+</html>

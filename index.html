@@ -1,0 +1,3973 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    >
+
+    <meta
+        name="theme-color"
+        content="#0f172a"
+    >
+
+    <meta
+        name="description"
+        content="Sarah Store - متجر إلكتروني"
+    >
+
+    <title>Sarah Store</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="user-page">
+
+    <!-- =====================================================
+         Splash / Loading
+    ====================================================== -->
+
+    <div id="userLoader" class="app-loader">
+
+        <div class="loader-ring">
+            <div class="loader-logo">S</div>
+        </div>
+
+        <h2>Sarah Store</h2>
+
+        <p>
+            جاري تحميل المتجر...
+        </p>
+
+    </div>
+
+
+    <!-- =====================================================
+         App
+    ====================================================== -->
+
+    <main id="userApp" class="user-app hidden">
+
+        <!-- =================================================
+             Header
+        ================================================== -->
+
+        <header class="user-header">
+
+            <div class="user-brand">
+
+                <div
+                    id="userStoreLogo"
+                    class="brand-logo small"
+                >
+                    S
+                </div>
+
+                <div>
+
+                    <strong id="userStoreName">
+                        Sarah Store
+                    </strong>
+
+                    <span id="userStoreSubtitle">
+                        أهلاً بك
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="header-actions">
+
+                <button
+                    id="userNotificationButton"
+                    class="icon-button notification-button"
+                    aria-label="الإشعارات"
+                >
+
+                    ♢
+
+                    <span
+                        id="userNotificationBadge"
+                        class="notification-badge hidden"
+                    >
+                        0
+                    </span>
+
+                </button>
+
+
+                <button
+                    id="favoritesButton"
+                    class="icon-button"
+                    aria-label="المفضلة"
+                >
+                    ♡
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- =================================================
+             Home
+        ================================================== -->
+
+        <section
+            id="userHome"
+            class="user-section active"
+        >
+
+            <!-- Search -->
+
+            <div class="user-search-section">
+
+                <div class="user-search-box">
+
+                    <span>⌕</span>
+
+                    <input
+                        id="userSearch"
+                        type="search"
+                        placeholder="ابحث عن منتج..."
+                        autocomplete="off"
+                    >
+
+                    <button
+                        id="clearSearch"
+                        class="input-action hidden"
+                        aria-label="مسح البحث"
+                    >
+                        ×
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- Hero -->
+
+            <div
+                id="heroBannerContainer"
+                class="hero-section"
+            >
+
+                <div class="hero-placeholder">
+
+                    <div>
+
+                        <span>
+                            Sarah Store
+                        </span>
+
+                        <h1>
+                            اكتشف كل جديد
+                        </h1>
+
+                        <p>
+                            منتجات مختارة بعناية لك.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Categories -->
+
+            <div class="user-section-heading">
+
+                <div>
+
+                    <span>
+                        EXPLORE
+                    </span>
+
+                    <h2>
+                        الأقسام
+                    </h2>
+
+                </div>
+
+                <button
+                    id="showAllCategories"
+                    class="text-button"
+                >
+                    عرض الكل
+                </button>
+
+            </div>
+
+
+            <div
+                id="categoriesContainer"
+                class="horizontal-scroll"
+            >
+
+                <div class="skeleton-category"></div>
+                <div class="skeleton-category"></div>
+                <div class="skeleton-category"></div>
+                <div class="skeleton-category"></div>
+
+            </div>
+
+
+            <!-- New Products -->
+
+            <div class="user-section-heading">
+
+                <div>
+
+                    <span>
+                        NEW
+                    </span>
+
+                    <h2>
+                        وصل حديثاً
+                    </h2>
+
+                </div>
+
+                <button
+                    id="showAllNewProducts"
+                    class="text-button"
+                >
+                    عرض الكل
+                </button>
+
+            </div>
+
+
+            <div
+                id="newProductsContainer"
+                class="products-grid"
+            >
+
+                <div class="product-skeleton"></div>
+                <div class="product-skeleton"></div>
+                <div class="product-skeleton"></div>
+                <div class="product-skeleton"></div>
+
+            </div>
+
+
+            <!-- Offers -->
+
+            <div class="user-section-heading">
+
+                <div>
+
+                    <span>
+                        OFFERS
+                    </span>
+
+                    <h2>
+                        العروض
+                    </h2>
+
+                </div>
+
+                <button
+                    id="showAllOffers"
+                    class="text-button"
+                >
+                    عرض الكل
+                </button>
+
+            </div>
+
+
+            <div
+                id="offersContainer"
+                class="offers-scroll"
+            >
+
+                <div class="empty-state compact">
+                    لا توجد عروض حالياً.
+                </div>
+
+            </div>
+
+
+            <!-- Featured -->
+
+            <div class="user-section-heading">
+
+                <div>
+
+                    <span>
+                        FEATURED
+                    </span>
+
+                    <h2>
+                        منتجات مميزة
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <div
+                id="featuredProductsContainer"
+                class="products-grid"
+            >
+
+                <div class="empty-state compact">
+                    سيتم عرض المنتجات المميزة هنا.
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             Categories Page
+        ================================================== -->
+
+        <section
+            id="userCategories"
+            class="user-section"
+        >
+
+            <div class="user-page-header">
+
+                <button
+                    class="icon-button user-system-back"
+                    data-target="home"
+                    aria-label="رجوع"
+                >
+                    → 
+                </button>
+
+                <div>
+
+                    <span>
+                        STORE
+                    </span>
+
+                    <h1>
+                        الأقسام
+                    </h1>
+
+                </div>
+
+            </div>
+
+
+            <div
+                id="allCategoriesContainer"
+                class="cards-grid"
+            ></div>
+
+        </section>
+
+
+        <!-- =================================================
+             Products Page
+        ================================================== -->
+
+        <section
+            id="userProducts"
+            class="user-section"
+        >
+
+            <div class="user-page-header">
+
+                <button
+                    class="icon-button user-system-back"
+                    data-target="home"
+                    aria-label="رجوع"
+                >
+                    →
+                </button>
+
+                <div>
+
+                    <span id="productsPageLabel">
+                        PRODUCTS
+                    </span>
+
+                    <h1 id="productsPageTitle">
+                        المنتجات
+                    </h1>
+
+                </div>
+
+            </div>
+
+
+            <div class="products-toolbar">
+
+                <button
+                    class="filter-chip active"
+                    data-sort="newest"
+                >
+                    الأحدث
+                </button>
+
+                <button
+                    class="filter-chip"
+                    data-sort="price_low"
+                >
+                    الأقل سعراً
+                </button>
+
+                <button
+                    class="filter-chip"
+                    data-sort="price_high"
+                >
+                    الأعلى سعراً
+                </button>
+
+                <button
+                    class="filter-chip"
+                    data-sort="popular"
+                >
+                    الأكثر مشاهدة
+                </button>
+
+            </div>
+
+
+            <div
+                id="allProductsContainer"
+                class="products-grid"
+            ></div>
+
+        </section>
+
+
+        <!-- =================================================
+             Product Details
+        ================================================== -->
+
+        <section
+            id="userProductDetails"
+            class="user-section"
+        >
+
+            <div class="product-details-header">
+
+                <button
+                    id="productDetailsBack"
+                    class="icon-button"
+                    aria-label="رجوع"
+                >
+                    →
+                </button>
+
+                <button
+                    id="productDetailsShare"
+                    class="icon-button"
+                    aria-label="مشاركة"
+                >
+                    ↗
+                </button>
+
+            </div>
+
+
+            <div
+                id="productDetailsContent"
+                class="product-details"
+            >
+
+                <div class="empty-state">
+                    اختر منتجاً لعرض التفاصيل.
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             Favorites
+        ================================================== -->
+
+        <section
+            id="userFavorites"
+            class="user-section"
+        >
+
+            <div class="user-page-header">
+
+                <button
+                    class="icon-button user-system-back"
+                    data-target="home"
+                    aria-label="رجوع"
+                >
+                    →
+                </button>
+
+                <div>
+
+                    <span>
+                        SAVED
+                    </span>
+
+                    <h1>
+                        المفضلة
+                    </h1>
+
+                </div>
+
+            </div>
+
+
+            <div
+                id="favoritesContainer"
+                class="products-grid"
+            >
+
+                <div class="empty-state">
+                    لا توجد منتجات في المفضلة.
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             Notifications
+        ================================================== -->
+
+        <section
+            id="userNotifications"
+            class="user-section"
+        >
+
+            <div class="user-page-header">
+
+                <button
+                    class="icon-button user-system-back"
+                    data-target="home"
+                    aria-label="رجوع"
+                >
+                    →
+                </button>
+
+                <div>
+
+                    <span>
+                        UPDATES
+                    </span>
+
+                    <h1>
+                        الإشعارات
+                    </h1>
+
+                </div>
+
+            </div>
+
+
+            <div
+                id="notificationsContainer"
+                class="notifications-list"
+            >
+
+                <div class="empty-state">
+                    لا توجد إشعارات جديدة.
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             Offers Page
+        ================================================== -->
+
+        <section
+            id="userOffers"
+            class="user-section"
+        >
+
+            <div class="user-page-header">
+
+                <button
+                    class="icon-button user-system-back"
+                    data-target="home"
+                    aria-label="رجوع"
+                >
+                    →
+                </button>
+
+                <div>
+
+                    <span>
+                        PROMOTIONS
+                    </span>
+
+                    <h1>
+                        العروض
+                    </h1>
+
+                </div>
+
+            </div>
+
+
+            <div
+                id="allOffersContainer"
+                class="offers-list"
+            ></div>
+
+        </section>
+
+
+        <!-- =================================================
+             Branches
+        ================================================== -->
+
+        <section
+            id="userBranches"
+            class="user-section"
+        >
+
+            <div class="user-page-header">
+
+                <button
+                    class="icon-button user-system-back"
+                    data-target="home"
+                    aria-label="رجوع"
+                >
+                    →
+                </button>
+
+                <div>
+
+                    <span>
+                        LOCATIONS
+                    </span>
+
+                    <h1>
+                        فروعنا
+                    </h1>
+
+                </div>
+
+            </div>
+
+
+            <div
+                id="userBranchesContainer"
+                class="branch-list"
+            >
+
+                <div class="empty-state">
+                    لا توجد فروع مضافة حالياً.
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             About Store
+        ================================================== -->
+
+        <section
+            id="userAbout"
+            class="user-section"
+        >
+
+            <div class="user-page-header">
+
+                <button
+                    class="icon-button user-system-back"
+                    data-target="home"
+                    aria-label="رجوع"
+                >
+                    →
+                </button>
+
+                <div>
+
+                    <span>
+                        ABOUT
+                    </span>
+
+                    <h1>
+                        عن المحل
+                    </h1>
+
+                </div>
+
+            </div>
+
+
+            <div
+                id="aboutStoreContent"
+                class="about-store-card"
+            ></div>
+
+        </section>
+
+
+        <!-- =================================================
+             Bottom Navigation
+        ================================================== -->
+
+        <nav class="user-bottom-nav">
+
+            <button
+                class="bottom-nav-item active"
+                data-section="home"
+            >
+                <span>⌂</span>
+                <small>الرئيسية</small>
+            </button>
+
+
+            <button
+                class="bottom-nav-item"
+                data-section="categories"
+            >
+                <span>▦</span>
+                <small>الأقسام</small>
+            </button>
+
+
+            <button
+                class="bottom-nav-item"
+                data-section="favorites"
+            >
+                <span>♡</span>
+                <small>المفضلة</small>
+            </button>
+
+
+            <button
+                class="bottom-nav-item"
+                data-section="branches"
+            >
+                <span>⌖</span>
+                <small>الفروع</small>
+            </button>
+
+
+            <button
+                class="bottom-nav-item"
+                data-section="about"
+            >
+                <span>⋯</span>
+                <small>المزيد</small>
+            </button>
+
+        </nav>
+
+    </main>
+
+
+    <!-- =====================================================
+         Product Modal / Quick View
+    ====================================================== -->
+
+    <div
+        id="userModal"
+        class="modal hidden"
+        role="dialog"
+        aria-modal="true"
+    >
+
+        <div
+            id="userModalBackdrop"
+            class="modal-backdrop"
+        ></div>
+
+        <div class="modal-card user-modal-card">
+
+            <button
+                id="userModalClose"
+                class="modal-close"
+                aria-label="إغلاق"
+            >
+                ×
+            </button>
+
+            <div id="userModalContent"></div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         Toast
+    ====================================================== -->
+
+    <div
+        id="userToastContainer"
+        class="toast-container"
+        aria-live="polite"
+    ></div>
+
+
+    <!-- =====================================================
+         Firebase
+    ====================================================== -->
+
+    <script type="module" src="firebase.js"></script>
+
+
+    <!-- =====================================================
+         User Application
+    ====================================================== -->
+
+    <script type="module">
+
+        /*
+         * Sarah Store User App
+         * -----------------------------------------------------
+         * المستخدم لا يحتاج تسجيل دخول.
+         * يتم تحميل بيانات المتجر العامة من Firebase.
+         */
+
+
+        const state = {
+
+            products: [],
+
+            categories: [],
+
+            offers: [],
+
+            branches: [],
+
+            notifications: [],
+
+            favorites: [],
+
+            currentProduct: null,
+
+            currentCategory: null,
+
+            currentSort: 'newest',
+
+            searchQuery: ''
+
+        };
+
+
+        const sections = [
+            'home',
+            'categories',
+            'products',
+            'productDetails',
+            'favorites',
+            'notifications',
+            'offers',
+            'branches',
+            'about'
+        ];
+
+
+        const userLoader =
+            document.getElementById(
+                'userLoader'
+            );
+
+        const userApp =
+            document.getElementById(
+                'userApp'
+            );
+
+
+        /*
+         * Firebase API
+         */
+
+        let FirebaseAPI = null;
+
+
+        /*
+         * Local Storage
+         */
+
+        function loadFavorites() {
+
+            try {
+
+                const saved =
+                    localStorage.getItem(
+                        'sarah_store_favorites'
+                    );
+
+                state.favorites =
+                    saved
+                        ? JSON.parse(saved)
+                        : [];
+
+            } catch {
+
+                state.favorites = [];
+
+            }
+
+        }
+
+
+        function saveFavorites() {
+
+            localStorage.setItem(
+                'sarah_store_favorites',
+                JSON.stringify(
+                    state.favorites
+                )
+            );
+
+        }
+
+
+        /*
+         * تبديل المفضلة
+         */
+
+        function toggleFavorite(
+            productId
+        ) {
+
+            const index =
+                state.favorites.indexOf(
+                    productId
+                );
+
+
+            if (index >= 0) {
+
+                state.favorites.splice(
+                    index,
+                    1
+                );
+
+                showUserToast(
+                    'تم حذف المنتج من المفضلة.',
+                    'info'
+                );
+
+            } else {
+
+                state.favorites.push(
+                    productId
+                );
+
+                showUserToast(
+                    'تمت إضافة المنتج إلى المفضلة.',
+                    'success'
+                );
+
+            }
+
+
+            saveFavorites();
+
+            renderFavorites();
+
+            refreshFavoriteButtons();
+
+        }
+
+
+        function isFavorite(
+            productId
+        ) {
+
+            return state.favorites.includes(
+                productId
+            );
+
+        }
+
+
+        /*
+         * التنقل
+         */
+
+        function navigate(
+            section,
+            options = {}
+        ) {
+
+            sections.forEach(
+                name => {
+
+                    const element =
+                        document.getElementById(
+                            `user${
+                                name === 'home'
+                                    ? 'Home'
+                                    : name.charAt(0).toUpperCase()
+                                      + name.slice(1)
+                            }`
+                        );
+
+                    if (element) {
+
+                        element.classList.remove(
+                            'active'
+                        );
+
+                    }
+
+                }
+            );
+
+
+            const target =
+                document.getElementById(
+                    `user${
+                        section === 'home'
+                            ? 'Home'
+                            : section.charAt(0).toUpperCase()
+                              + section.slice(1)
+                    }`
+                );
+
+
+            if (target) {
+
+                target.classList.add(
+                    'active'
+                );
+
+            }
+
+
+            document
+                .querySelectorAll(
+                    '.bottom-nav-item'
+                )
+                .forEach(
+                    item => {
+
+                        item.classList.toggle(
+                            'active',
+                            item.dataset.section === section
+                        );
+
+                    }
+                );
+
+
+            if (
+                section === 'products' &&
+                options.categoryId
+            ) {
+
+                state.currentCategory =
+                    options.categoryId;
+
+                renderProductsForCurrentCategory();
+
+            }
+
+
+            if (section === 'productDetails') {
+
+                renderProductDetails();
+
+            }
+
+
+            if (section === 'favorites') {
+
+                renderFavorites();
+
+            }
+
+
+            if (section === 'offers') {
+
+                renderAllOffers();
+
+            }
+
+
+            if (section === 'branches') {
+
+                renderBranches();
+
+            }
+
+
+            if (section === 'categories') {
+
+                renderAllCategories();
+
+            }
+
+
+            if (section === 'notifications') {
+
+                renderNotifications();
+
+            }
+
+
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+
+        }
+
+
+        /*
+         * Bottom navigation
+         */
+
+        document
+            .querySelectorAll(
+                '.bottom-nav-item'
+            )
+            .forEach(
+                item => {
+
+                    item.addEventListener(
+                        'click',
+                        () => {
+
+                            navigate(
+                                item.dataset.section
+                            );
+
+                        }
+                    );
+
+                }
+            );
+
+
+        /*
+         * Back داخل التطبيق.
+         *
+         * سيتم احترام زر الرجوع في أندرويد/المتصفح.
+         */
+
+        document
+            .querySelectorAll(
+                '.user-system-back'
+            )
+            .forEach(
+                button => {
+
+                    button.addEventListener(
+                        'click',
+                        () => {
+
+                            navigate(
+                                button.dataset.target || 'home'
+                            );
+
+                        }
+                    );
+
+                }
+            );
+
+
+        /*
+         * تحميل البيانات.
+         */
+
+        async function loadStoreData() {
+
+            FirebaseAPI =
+                window.SarahStoreFirebase;
+
+
+            if (!FirebaseAPI) {
+
+                throw new Error(
+                    'Firebase لم يتم تحميله.'
+                );
+
+            }
+
+
+            const [
+                products,
+                categories,
+                offers,
+                branches
+            ] = await Promise.all([
+
+                FirebaseAPI.getProducts(),
+
+                FirebaseAPI.getCategories(),
+
+                FirebaseAPI.getOffers(),
+
+                FirebaseAPI.getBranches()
+
+            ]);
+
+
+            state.products =
+                Array.isArray(products)
+                    ? products
+                    : [];
+
+
+            state.categories =
+                Array.isArray(categories)
+                    ? categories
+                    : [];
+
+
+            state.offers =
+                Array.isArray(offers)
+                    ? offers
+                    : [];
+
+
+            state.branches =
+                Array.isArray(branches)
+                    ? branches
+                    : [];
+
+
+            const storeInfo =
+                await FirebaseAPI.getStoreInfo();
+
+
+            renderStoreInfo(
+                storeInfo
+            );
+
+            renderCategories();
+
+            renderNewProducts();
+
+            renderFeaturedProducts();
+
+            renderOffers();
+
+            renderBranches();
+
+            renderFavorites();
+
+            updateHomeCounters();
+
+        }
+
+
+        /*
+         * بيانات المحل
+         */
+
+        function renderStoreInfo(
+            store
+        ) {
+
+            const name =
+                store.storeName ||
+                'Sarah Store';
+
+
+            document.getElementById(
+                'userStoreName'
+            ).textContent =
+                name;
+
+
+            document.getElementById(
+                'userStoreSubtitle'
+            ).textContent =
+                store.welcomeMessage ||
+                'أهلاً بك';
+
+
+            if (store.logo) {
+
+                document.getElementById(
+                    'userStoreLogo'
+                ).innerHTML = `
+
+                    <img
+                        src="${escapeHtml(store.logo)}"
+                        alt="شعار ${escapeHtml(name)}"
+                    >
+
+                `;
+
+            }
+
+
+            const about =
+                document.getElementById(
+                    'aboutStoreContent'
+                );
+
+
+            about.innerHTML = `
+
+                <div class="about-logo">
+
+                    ${
+                        store.logo
+                            ? `<img
+                                src="${escapeHtml(store.logo)}"
+                                alt="شعار المتجر"
+                              >`
+                            : `<div class="brand-logo">S</div>`
+                    }
+
+                </div>
+
+                <h2>
+                    ${escapeHtml(name)}
+                </h2>
+
+                <p>
+                    ${escapeHtml(
+                        store.description ||
+                        'مرحباً بك في متجرنا.'
+                    )}
+                </p>
+
+                <div class="about-details">
+
+                    ${
+                        store.address
+                            ? `
+                                <a
+                                    href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(store.address)}"
+                                    target="_blank"
+                                    rel="noopener"
+                                >
+                                    📍
+                                    ${escapeHtml(store.address)}
+                                </a>
+                              `
+                            : ''
+                    }
+
+
+                    ${
+                        store.phone
+                            ? `
+                                <a
+                                    href="tel:${escapeHtml(store.phone)}"
+                                >
+                                    ☎
+                                    ${escapeHtml(store.phone)}
+                                </a>
+                              `
+                            : ''
+                    }
+
+
+                    ${
+                        store.whatsapp
+                            ? `
+                                <a
+                                    href="https://wa.me/${sanitizePhone(store.whatsapp)}"
+                                    target="_blank"
+                                    rel="noopener"
+                                >
+                                    واتساب
+                                </a>
+                              `
+                            : ''
+                    }
+
+                </div>
+
+            `;
+
+        }
+
+
+        /*
+         * Categories
+         */
+
+        function renderCategories() {
+
+            const container =
+                document.getElementById(
+                    'categoriesContainer'
+                );
+
+
+            if (!state.categories.length) {
+
+                container.innerHTML = `
+                    <div class="empty-state compact">
+                        لا توجد أقسام حالياً.
+                    </div>
+                `;
+
+                return;
+
+            }
+
+
+            container.innerHTML =
+                state.categories
+                    .filter(
+                        category =>
+                            category.isActive !== false
+                    )
+                    .map(
+                        category => `
+
+                            <button
+                                class="category-chip"
+                                data-category-id="${escapeHtml(category.id)}"
+                            >
+
+                                <div class="category-chip-image">
+
+                                    ${
+                                        category.image
+                                            ? `
+                                                <img
+                                                    src="${escapeHtml(category.image)}"
+                                                    alt="${escapeHtml(category.name)}"
+                                                    loading="lazy"
+                                                >
+                                              `
+                                            : `
+                                                <span>
+                                                    ▦
+                                                </span>
+                                              `
+                                    }
+
+                                </div>
+
+                                <span>
+                                    ${escapeHtml(category.name)}
+                                </span>
+
+                            </button>
+
+                        `
+                    )
+                    .join('');
+
+
+            container
+                .querySelectorAll(
+                    '[data-category-id]'
+                )
+                .forEach(
+                    button => {
+
+                        button.addEventListener(
+                            'click',
+                            () => {
+
+                                navigate(
+                                    'products',
+                                    {
+                                        categoryId:
+                                            button.dataset.categoryId
+                                    }
+                                );
+
+                            }
+                        );
+
+                    }
+                );
+
+        }
+
+
+        function renderAllCategories() {
+
+            const container =
+                document.getElementById(
+                    'allCategoriesContainer'
+                );
+
+
+            if (!state.categories.length) {
+
+                container.innerHTML = `
+                    <div class="empty-state">
+                        لا توجد أقسام حالياً.
+                    </div>
+                `;
+
+                return;
+
+            }
+
+
+            container.innerHTML =
+                state.categories
+                    .filter(
+                        category =>
+                            category.isActive !== false
+                    )
+                    .map(
+                        category => `
+
+                            <article
+                                class="category-card"
+                                data-category-id="${escapeHtml(category.id)}"
+                            >
+
+                                <div class="category-card-image">
+
+                                    ${
+                                        category.image
+                                            ? `
+                                                <img
+                                                    src="${escapeHtml(category.image)}"
+                                                    alt="${escapeHtml(category.name)}"
+                                                    loading="lazy"
+                                                >
+                                              `
+                                            : `
+                                                <span>
+                                                    ▦
+                                                </span>
+                                              `
+                                    }
+
+                                </div>
+
+                                <div class="category-card-content">
+
+                                    <h3>
+                                        ${escapeHtml(category.name)}
+                                    </h3>
+
+                                    <p>
+                                        ${escapeHtml(
+                                            category.description || ''
+                                        )}
+                                    </p>
+
+                                </div>
+
+                            </article>
+
+                        `
+                    )
+                    .join('');
+
+
+            container
+                .querySelectorAll(
+                    '[data-category-id]'
+                )
+                .forEach(
+                    card => {
+
+                        card.addEventListener(
+                            'click',
+                            () => {
+
+                                navigate(
+                                    'products',
+                                    {
+                                        categoryId:
+                                            card.dataset.categoryId
+                                    }
+                                );
+
+                            }
+                        );
+
+                    }
+                );
+
+        }
+
+
+        /*
+         * Products
+         */
+
+        function renderNewProducts() {
+
+            const container =
+                document.getElementById(
+                    'newProductsContainer'
+                );
+
+
+            const products =
+                [...state.products]
+                    .filter(
+                        product =>
+                            product.isAvailable !== false
+                    )
+                    .filter(
+                        product =>
+                            product.isNew === true
+                    )
+                    .slice(0, 8);
+
+
+            renderProductGrid(
+                container,
+                products
+            );
+
+        }
+
+
+        function renderFeaturedProducts() {
+
+            const container =
+                document.getElementById(
+                    'featuredProductsContainer'
+                );
+
+
+            const products =
+                [...state.products]
+                    .filter(
+                        product =>
+                            product.isAvailable !== false
+                    )
+                    .filter(
+                        product =>
+                            product.isFeatured === true
+                    )
+                    .slice(0, 8);
+
+
+            renderProductGrid(
+                container,
+                products
+            );
+
+        }
+
+
+        function renderProductsForCurrentCategory() {
+
+            const container =
+                document.getElementById(
+                    'allProductsContainer'
+                );
+
+
+            let products =
+                [...state.products];
+
+
+            if (
+                state.currentCategory
+            ) {
+
+                products =
+                    products.filter(
+                        product =>
+                            product.categoryId ===
+                            state.currentCategory
+                    );
+
+
+                const category =
+                    state.categories.find(
+                        item =>
+                            item.id ===
+                            state.currentCategory
+                    );
+
+
+                document.getElementById(
+                    'productsPageTitle'
+                ).textContent =
+                    category?.name ||
+                    'المنتجات';
+
+            } else {
+
+                document.getElementById(
+                    'productsPageTitle'
+                ).textContent =
+                    'المنتجات';
+
+            }
+
+
+            /*
+             * البحث
+             */
+
+            if (
+                state.searchQuery
+            ) {
+
+                const query =
+                    state.searchQuery
+                        .toLowerCase()
+                        .trim();
+
+
+                products =
+                    products.filter(
+                        product =>
+                            String(
+                                product.name || ''
+                            )
+                            .toLowerCase()
+                            .includes(query)
+
+                            ||
+
+                            String(
+                                product.description || ''
+                            )
+                            .toLowerCase()
+                            .includes(query)
+                    );
+
+            }
+
+
+            /*
+             * الترتيب
+             */
+
+            products.sort(
+                (a, b) => {
+
+                    if (
+                        state.currentSort ===
+                        'price_low'
+                    ) {
+
+                        return getPrice(a) -
+                            getPrice(b);
+
+                    }
+
+
+                    if (
+                        state.currentSort ===
+                        'price_high'
+                    ) {
+
+                        return getPrice(b) -
+                            getPrice(a);
+
+                    }
+
+
+                    if (
+                        state.currentSort ===
+                        'popular'
+                    ) {
+
+                        return Number(
+                            b.views || 0
+                        ) -
+                        Number(
+                            a.views || 0
+                        );
+
+                    }
+
+
+                    return getTimestamp(
+                        b.createdAt
+                    ) -
+                    getTimestamp(
+                        a.createdAt
+                    );
+
+                }
+            );
+
+
+            renderProductGrid(
+                container,
+                products
+            );
+
+        }
+
+
+        function renderProductGrid(
+            container,
+            products
+        ) {
+
+            if (!container) {
+                return;
+            }
+
+
+            if (!products.length) {
+
+                container.innerHTML = `
+                    <div class="empty-state">
+                        لا توجد منتجات مطابقة حالياً.
+                    </div>
+                `;
+
+                return;
+
+            }
+
+
+            container.innerHTML =
+                products
+                    .map(
+                        product =>
+                            productCardTemplate(
+                                product
+                            )
+                    )
+                    .join('');
+
+
+            bindProductCards(
+                container
+            );
+
+        }
+
+
+        function productCardTemplate(
+            product
+        ) {
+
+            const image =
+                product.images?.[0] ||
+                '';
+
+
+            const favorite =
+                isFavorite(
+                    product.id
+                );
+
+
+            const price =
+                getPrice(
+                    product
+                );
+
+
+            const oldPrice =
+                Number(
+                    product.discountPrice
+                ) > 0
+                    ? Number(
+                        product.price || 0
+                    )
+                    : null;
+
+
+            return `
+
+                <article
+                    class="product-card"
+                    data-product-id="${escapeHtml(product.id)}"
+                >
+
+                    <div class="product-image">
+
+                        ${
+                            image
+                                ? `
+                                    <img
+                                        src="${escapeHtml(image)}"
+                                        alt="${escapeHtml(product.name)}"
+                                        loading="lazy"
+                                    >
+                                  `
+                                : `
+                                    <div class="product-image-placeholder">
+                                        S
+                                    </div>
+                                  `
+                        }
+
+
+                        ${
+                            product.isNew
+                                ? `
+                                    <span class="product-badge new">
+                                        جديد
+                                    </span>
+                                  `
+                                : ''
+                        }
+
+
+                        ${
+                            oldPrice
+                                ? `
+                                    <span class="product-badge discount">
+                                        خصم
+                                    </span>
+                                  `
+                                : ''
+                        }
+
+
+                        <button
+                            class="favorite-button ${
+                                favorite
+                                    ? 'active'
+                                    : ''
+                            }"
+                            data-favorite-id="${escapeHtml(product.id)}"
+                            aria-label="المفضلة"
+                        >
+                            ${
+                                favorite
+                                    ? '♥'
+                                    : '♡'
+                            }
+                        </button>
+
+                    </div>
+
+
+                    <div class="product-content">
+
+                        <h3>
+                            ${escapeHtml(product.name)}
+                        </h3>
+
+
+                        <p class="product-description">
+                            ${escapeHtml(
+                                truncate(
+                                    product.description || '',
+                                    70
+                                )
+                            )}
+                        </p>
+
+
+                        <div class="product-price-row">
+
+                            <strong>
+                                ${formatPrice(price)}
+                            </strong>
+
+                            ${
+                                oldPrice
+                                    ? `
+                                        <del>
+                                            ${formatPrice(oldPrice)}
+                                        </del>
+                                      `
+                                    : ''
+                            }
+
+                        </div>
+
+
+                        <div class="product-status">
+
+                            ${
+                                product.isAvailable !== false
+                                    ? `
+                                        <span class="available">
+                                            متوفر
+                                        </span>
+                                      `
+                                    : `
+                                        <span class="unavailable">
+                                            غير متوفر
+                                        </span>
+                                      `
+                            }
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            `;
+
+        }
+
+
+        function bindProductCards(
+            container
+        ) {
+
+            container
+                .querySelectorAll(
+                    '[data-product-id]'
+                )
+                .forEach(
+                    card => {
+
+                        card.addEventListener(
+                            'click',
+                            event => {
+
+                                if (
+                                    event.target.closest(
+                                        '[data-favorite-id]'
+                                    )
+                                ) {
+                                    return;
+                                }
+
+
+                                const id =
+                                    card.dataset.productId;
+
+
+                                openProduct(
+                                    id
+                                );
+
+                            }
+                        );
+
+                    }
+                );
+
+
+            container
+                .querySelectorAll(
+                    '[data-favorite-id]'
+                )
+                .forEach(
+                    button => {
+
+                        button.addEventListener(
+                            'click',
+                            event => {
+
+                                event.stopPropagation();
+
+                                toggleFavorite(
+                                    button.dataset.favoriteId
+                                );
+
+                            }
+                        );
+
+                    }
+                );
+
+        }
+
+
+        /*
+         * Product details
+         */
+
+        async function openProduct(
+            productId
+        ) {
+
+            const product =
+                state.products.find(
+                    item =>
+                        item.id ===
+                        productId
+                );
+
+
+            if (!product) {
+                return;
+            }
+
+
+            state.currentProduct =
+                product;
+
+
+            navigate(
+                'productDetails'
+            );
+
+
+            renderProductDetails();
+
+        }
+
+
+        function renderProductDetails() {
+
+            const container =
+                document.getElementById(
+                    'productDetailsContent'
+                );
+
+
+            const product =
+                state.currentProduct;
+
+
+            if (!product) {
+
+                container.innerHTML = `
+                    <div class="empty-state">
+                        المنتج غير متوفر.
+                    </div>
+                `;
+
+                return;
+
+            }
+
+
+            const images =
+                Array.isArray(product.images)
+                    ? product.images
+                    : [];
+
+
+            const mainImage =
+                images[0] || '';
+
+
+            const price =
+                getPrice(
+                    product
+                );
+
+
+            const oldPrice =
+                Number(
+                    product.discountPrice
+                ) > 0
+                    ? Number(
+                        product.price || 0
+                    )
+                    : null;
+
+
+            container.innerHTML = `
+
+                <div class="details-gallery">
+
+                    <div class="details-main-image">
+
+                        ${
+                            mainImage
+                                ? `
+                                    <img
+                                        id="detailsMainImage"
+                                        src="${escapeHtml(mainImage)}"
+                                        alt="${escapeHtml(product.name)}"
+                                    >
+                                  `
+                                : `
+                                    <div class="product-image-placeholder large">
+                                        S
+                                    </div>
+                                  `
+                        }
+
+                    </div>
+
+
+                    ${
+                        images.length > 1
+                            ? `
+                                <div class="details-thumbnails">
+
+                                    ${images
+                                        .map(
+                                            image =>
+                                                `
+                                                    <button
+                                                        class="thumbnail-button"
+                                                        data-image="${escapeHtml(image)}"
+                                                    >
+                                                        <img
+                                                            src="${escapeHtml(image)}"
+                                                            alt=""
+                                                        >
+                                                    </button>
+                                                `
+                                        )
+                                        .join('')
+                                    }
+
+                                </div>
+                              `
+                            : ''
+                    }
+
+                </div>
+
+
+                <div class="details-information">
+
+                    <div class="details-title-row">
+
+                        <div>
+
+                            <span class="section-label">
+                                PRODUCT
+                            </span>
+
+                            <h1>
+                                ${escapeHtml(product.name)}
+                            </h1>
+
+                        </div>
+
+
+                        <button
+                            id="detailsFavoriteButton"
+                            class="icon-button favorite-large ${
+                                isFavorite(product.id)
+                                    ? 'active'
+                                    : ''
+                            }"
+                        >
+                            ${
+                                isFavorite(product.id)
+                                    ? '♥'
+                                    : '♡'
+                            }
+                        </button>
+
+                    </div>
+
+
+                    <div class="details-price">
+
+                        <strong>
+                            ${formatPrice(price)}
+                        </strong>
+
+                        ${
+                            oldPrice
+                                ? `
+                                    <del>
+                                        ${formatPrice(oldPrice)}
+                                    </del>
+                                  `
+                                : ''
+                        }
+
+                    </div>
+
+
+                    <div class="details-availability">
+
+                        ${
+                            product.isAvailable !== false
+                                ? `
+                                    <span class="available">
+                                        متوفر حالياً
+                                    </span>
+                                  `
+                                : `
+                                    <span class="unavailable">
+                                        غير متوفر حالياً
+                                    </span>
+                                  `
+                        }
+
+                    </div>
+
+
+                    <div class="details-description">
+
+                        <h3>
+                            الوصف
+                        </h3>
+
+                        <p>
+                            ${escapeHtml(
+                                product.description ||
+                                'لا يوجد وصف لهذا المنتج.'
+                            )}
+                        </p>
+
+                    </div>
+
+
+                    ${
+                        product.colors?.length
+                            ? `
+                                <div class="details-options">
+
+                                    <h3>
+                                        الألوان
+                                    </h3>
+
+                                    <div class="option-list">
+
+                                        ${product.colors
+                                            .map(
+                                                color =>
+                                                    `
+                                                        <span class="option-chip">
+                                                            ${escapeHtml(color)}
+                                                        </span>
+                                                    `
+                                            )
+                                            .join('')
+                                        }
+
+                                    </div>
+
+                                </div>
+                              `
+                            : ''
+                    }
+
+
+                    ${
+                        product.sizes?.length
+                            ? `
+                                <div class="details-options">
+
+                                    <h3>
+                                        المقاسات
+                                    </h3>
+
+                                    <div class="option-list">
+
+                                        ${product.sizes
+                                            .map(
+                                                size =>
+                                                    `
+                                                        <span class="option-chip">
+                                                            ${escapeHtml(size)}
+                                                        </span>
+                                                    `
+                                            )
+                                            .join('')
+                                        }
+
+                                    </div>
+
+                                </div>
+                              `
+                            : ''
+                    }
+
+
+                    <div class="details-actions">
+
+                        <button
+                            id="detailsWhatsAppButton"
+                            class="primary-button"
+                        >
+                            تواصل عبر واتساب
+                        </button>
+
+                        <button
+                            id="detailsShareButton"
+                            class="secondary-button"
+                        >
+                            مشاركة المنتج
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="comments-section">
+
+                    <div class="user-section-heading">
+
+                        <div>
+
+                            <span>
+                                REVIEWS
+                            </span>
+
+                            <h2>
+                                التعليقات
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+
+                    <div
+                        id="productComments"
+                        class="comments-list"
+                    >
+
+                        <div class="empty-state compact">
+                            لا توجد تعليقات معروضة.
+                        </div>
+
+                    </div>
+
+
+                    <div class="comment-box">
+
+                        <textarea
+                            id="newCommentText"
+                            rows="4"
+                            maxlength="1000"
+                            placeholder="اكتب تعليقك..."
+                        ></textarea>
+
+
+                        <div class="comment-actions">
+
+                            <div class="rating-stars">
+
+                                <button
+                                    type="button"
+                                    data-rating="1"
+                                >
+                                    ★
+                                </button>
+
+                                <button
+                                    type="button"
+                                    data-rating="2"
+                                >
+                                    ★
+                                </button>
+
+                                <button
+                                    type="button"
+                                    data-rating="3"
+                                >
+                                    ★
+                                </button>
+
+                                <button
+                                    type="button"
+                                    data-rating="4"
+                                >
+                                    ★
+                                </button>
+
+                                <button
+                                    type="button"
+                                    data-rating="5"
+                                >
+                                    ★
+                                </button>
+
+                            </div>
+
+
+                            <button
+                                id="submitComment"
+                                class="primary-button compact"
+                            >
+                                إرسال التعليق
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            `;
+
+
+            /*
+             * الصور
+             */
+
+            container
+                .querySelectorAll(
+                    '[data-image]'
+                )
+                .forEach(
+                    button => {
+
+                        button.addEventListener(
+                            'click',
+                            () => {
+
+                                const main =
+                                    document.getElementById(
+                                        'detailsMainImage'
+                                    );
+
+
+                                if (main) {
+
+                                    main.src =
+                                        button.dataset.image;
+
+                                }
+
+                            }
+                        );
+
+                    }
+                );
+
+
+            /*
+             * Favorite
+             */
+
+            document
+                .getElementById(
+                    'detailsFavoriteButton'
+                )
+                ?.addEventListener(
+                    'click',
+                    () => {
+
+                        toggleFavorite(
+                            product.id
+                        );
+
+                        renderProductDetails();
+
+                    }
+                );
+
+
+            /*
+             * WhatsApp
+             */
+
+            document
+                .getElementById(
+                    'detailsWhatsAppButton'
+                )
+                ?.addEventListener(
+                    'click',
+                    () => {
+
+                        openWhatsAppForProduct(
+                            product
+                        );
+
+                    }
+                );
+
+
+            /*
+             * Share
+             */
+
+            document
+                .getElementById(
+                    'detailsShareButton'
+                )
+                ?.addEventListener(
+                    'click',
+                    () => {
+
+                        shareProduct(
+                            product
+                        );
+
+                    }
+                );
+
+
+            /*
+             * Rating
+             */
+
+            let selectedRating =
+                5;
+
+
+            container
+                .querySelectorAll(
+                    '[data-rating]'
+                )
+                .forEach(
+                    button => {
+
+                        button.addEventListener(
+                            'click',
+                            () => {
+
+                                selectedRating =
+                                    Number(
+                                        button.dataset.rating
+                                    );
+
+
+                                container
+                                    .querySelectorAll(
+                                        '[data-rating]'
+                                    )
+                                    .forEach(
+                                        star => {
+
+                                            star.classList.toggle(
+                                                'selected',
+                                                Number(
+                                                    star.dataset.rating
+                                                ) <= selectedRating
+                                            );
+
+                                        }
+                                    );
+
+                            }
+                        );
+
+                    }
+                );
+
+
+            document
+                .getElementById(
+                    'submitComment'
+                )
+                ?.addEventListener(
+                    'click',
+                    () => {
+
+                        submitComment(
+                            product,
+                            selectedRating
+                        );
+
+                    }
+                );
+
+
+            /*
+             * بداية خمس نجوم.
+             */
+
+            container
+                .querySelectorAll(
+                    '[data-rating]'
+                )
+                .forEach(
+                    star => {
+
+                        star.classList.toggle(
+                            'selected',
+                            Number(
+                                star.dataset.rating
+                            ) <= 5
+                        );
+
+                    }
+                );
+
+        }
+
+
+        async function submitComment(
+            product,
+            rating
+        ) {
+
+            const field =
+                document.getElementById(
+                    'newCommentText'
+                );
+
+
+            const text =
+                field?.value.trim();
+
+
+            if (!text) {
+
+                showUserToast(
+                    'اكتب تعليقك أولاً.',
+                    'danger'
+                );
+
+                return;
+
+            }
+
+
+            if (!FirebaseAPI) {
+
+                showUserToast(
+                    'Firebase غير متاح حالياً.',
+                    'danger'
+                );
+
+                return;
+
+            }
+
+
+            /*
+             * المستخدم لا يسجل دخول.
+             * لذلك نضع هوية محلية مؤقتة.
+             * لو أردت نظام هوية أقوى سنضيف Anonymous Auth.
+             */
+
+            const localUserName =
+                localStorage.getItem(
+                    'sarah_store_guest_name'
+                ) ||
+                'زائر';
+
+
+            try {
+
+                await FirebaseAPI.db;
+
+                /*
+                 * نحتاج Firestore addDoc هنا.
+                 * بما أننا حددنا firebase.js كمصدر البيانات،
+                 * سنضيف API مخصص للتعليقات في الخطوة التالية.
+                 */
+
+                showUserToast(
+                    'تم تجهيز التعليق وسيتم ربط الإرسال بـFirebase في الخطوة التالية.',
+                    'info'
+                );
+
+
+                field.value = '';
+
+
+            } catch (error) {
+
+                console.error(
+                    error
+                );
+
+
+                showUserToast(
+                    'تعذر إرسال التعليق حالياً.',
+                    'danger'
+                );
+
+            }
+
+        }
+
+
+        /*
+         * Offers
+         */
+
+        function renderOffers() {
+
+            const container =
+                document.getElementById(
+                    'offersContainer'
+                );
+
+
+            const offers =
+                state.offers
+                    .filter(
+                        offer =>
+                            offer.isActive !== false
+                    )
+                    .slice(0, 6);
+
+
+            if (!offers.length) {
+
+                container.innerHTML = `
+                    <div class="empty-state compact">
+                        لا توجد عروض حالياً.
+                    </div>
+                `;
+
+                return;
+
+            }
+
+
+            container.innerHTML =
+                offers
+                    .map(
+                        offer =>
+                            offerTemplate(
+                                offer
+                            )
+                    )
+                    .join('');
+
+        }
+
+
+        function renderAllOffers() {
+
+            const container =
+                document.getElementById(
+                    'allOffersContainer'
+                );
+
+
+            if (!state.offers.length) {
+
+                container.innerHTML = `
+                    <div class="empty-state">
+                        لا توجد عروض حالياً.
+                    </div>
+                `;
+
+                return;
+
+            }
+
+
+            container.innerHTML =
+                state.offers
+                    .filter(
+                        offer =>
+                            offer.isActive !== false
+                    )
+                    .map(
+                        offer =>
+                            offerTemplate(
+                                offer,
+                                true
+                            )
+                    )
+                    .join('');
+
+        }
+
+
+        function offerTemplate(
+            offer,
+            large = false
+        ) {
+
+            return `
+
+                <article class="offer-card ${
+                    large ? 'large' : ''
+                }">
+
+                    <div class="offer-image">
+
+                        ${
+                            offer.image
+                                ? `
+                                    <img
+                                        src="${escapeHtml(offer.image)}"
+                                        alt="${escapeHtml(offer.title)}"
+                                        loading="lazy"
+                                    >
+                                  `
+                                : `
+                                    <div class="offer-image-placeholder">
+                                        %
+                                    </div>
+                                  `
+                        }
+
+                    </div>
+
+
+                    <div class="offer-content">
+
+                        <span class="offer-label">
+                            عرض خاص
+                        </span>
+
+                        <h3>
+                            ${escapeHtml(offer.title)}
+                        </h3>
+
+                        <p>
+                            ${escapeHtml(
+                                offer.description || ''
+                            )}
+                        </p>
+
+                    </div>
+
+                </article>
+
+            `;
+
+        }
+
+
+        /*
+         * Branches
+         */
+
+        function renderBranches() {
+
+            const container =
+                document.getElementById(
+                    'userBranchesContainer'
+                );
+
+
+            if (!state.branches.length) {
+
+                container.innerHTML = `
+                    <div class="empty-state">
+                        لا توجد فروع مضافة حالياً.
+                    </div>
+                `;
+
+                return;
+
+            }
+
+
+            container.innerHTML =
+                state.branches
+                    .filter(
+                        branch =>
+                            branch.isActive !== false
+                    )
+                    .map(
+                        branch =>
+                            `
+
+                                <article class="branch-card">
+
+                                    <div class="branch-image">
+
+                                        ${
+                                            branch.images?.[0]
+                                                ? `
+                                                    <img
+                                                        src="${escapeHtml(branch.images[0])}"
+                                                        alt="${escapeHtml(branch.name)}"
+                                                        loading="lazy"
+                                                    >
+                                                  `
+                                                : `
+                                                    <div class="branch-placeholder">
+                                                        ⌖
+                                                    </div>
+                                                  `
+                                        }
+
+                                    </div>
+
+
+                                    <div class="branch-content">
+
+                                        <h3>
+                                            ${escapeHtml(branch.name)}
+                                        </h3>
+
+
+                                        ${
+                                            branch.description
+                                                ? `
+                                                    <p>
+                                                        ${escapeHtml(branch.description)}
+                                                    </p>
+                                                  `
+                                                : ''
+                                        }
+
+
+                                        ${
+                                            branch.address
+                                                ? `
+                                                    <a
+                                                        href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(branch.address)}"
+                                                        target="_blank"
+                                                        rel="noopener"
+                                                    >
+                                                        📍
+                                                        ${escapeHtml(branch.address)}
+                                                    </a>
+                                                  `
+                                                : ''
+                                        }
+
+
+                                        ${
+                                            branch.phone
+                                                ? `
+                                                    <a
+                                                        href="tel:${escapeHtml(branch.phone)}"
+                                                    >
+                                                        ☎
+                                                        ${escapeHtml(branch.phone)}
+                                                    </a>
+                                                  `
+                                                : ''
+                                        }
+
+                                    </div>
+
+                                </article>
+
+                            `
+                    )
+                    .join('');
+
+        }
+
+
+        /*
+         * Favorites
+         */
+
+        function renderFavorites() {
+
+            const container =
+                document.getElementById(
+                    'favoritesContainer'
+                );
+
+
+            const products =
+                state.products.filter(
+                    product =>
+                        isFavorite(
+                            product.id
+                        )
+                );
+
+
+            renderProductGrid(
+                container,
+                products
+            );
+
+        }
+
+
+        function refreshFavoriteButtons() {
+
+            document
+                .querySelectorAll(
+                    '[data-favorite-id]'
+                )
+                .forEach(
+                    button => {
+
+                        const favorite =
+                            isFavorite(
+                                button.dataset.favoriteId
+                            );
+
+
+                        button.classList.toggle(
+                            'active',
+                            favorite
+                        );
+
+
+                        button.textContent =
+                            favorite
+                                ? '♥'
+                                : '♡';
+
+                    }
+                );
+
+        }
+
+
+        /*
+         * Notifications
+         */
+
+        async function renderNotifications() {
+
+            const container =
+                document.getElementById(
+                    'notificationsContainer'
+                );
+
+
+            try {
+
+                if (!FirebaseAPI) {
+                    return;
+                }
+
+
+                const notifications =
+                    await FirebaseAPI
+                        .getCollectionData(
+                            'notifications',
+                            {
+                                orderField:
+                                    'createdAt',
+                                orderDirection:
+                                    'desc',
+                                limitCount:
+                                    30
+                            }
+                        );
+
+
+                state.notifications =
+                    notifications || [];
+
+
+                if (!state.notifications.length) {
+
+                    container.innerHTML = `
+                        <div class="empty-state">
+                            لا توجد إشعارات جديدة.
+                        </div>
+                    `;
+
+                    return;
+
+                }
+
+
+                container.innerHTML =
+                    state.notifications
+                        .filter(
+                            notification =>
+                                notification.isActive !== false
+                        )
+                        .map(
+                            notification =>
+                                `
+
+                                    <article class="notification-card">
+
+                                        <div class="notification-icon">
+                                            ♢
+                                        </div>
+
+                                        <div>
+
+                                            <span>
+                                                ${
+                                                    notification.type ||
+                                                    'عام'
+                                                }
+                                            </span>
+
+                                            <h3>
+                                                ${escapeHtml(
+                                                    notification.title ||
+                                                    'إشعار'
+                                                )}
+                                            </h3>
+
+                                            <p>
+                                                ${escapeHtml(
+                                                    notification.body ||
+                                                    ''
+                                                )}
+                                            </p>
+
+                                        </div>
+
+                                    </article>
+
+                                `
+                        )
+                        .join('');
+
+
+            } catch (error) {
+
+                console.error(
+                    error
+                );
+
+            }
+
+        }
+
+
+        /*
+         * Search
+         */
+
+        const searchInput =
+            document.getElementById(
+                'userSearch'
+            );
+
+
+        const clearSearch =
+            document.getElementById(
+                'clearSearch'
+            );
+
+
+        searchInput.addEventListener(
+            'input',
+            () => {
+
+                state.searchQuery =
+                    searchInput.value;
+
+
+                clearSearch.classList.toggle(
+                    'hidden',
+                    !searchInput.value
+                );
+
+
+                navigate(
+                    'products'
+                );
+
+
+                renderProductsForCurrentCategory();
+
+            }
+        );
+
+
+        clearSearch.addEventListener(
+            'click',
+            () => {
+
+                searchInput.value = '';
+
+                state.searchQuery = '';
+
+                clearSearch.classList.add(
+                    'hidden'
+                );
+
+                navigate(
+                    'home'
+                );
+
+            }
+        );
+
+
+        /*
+         * Sorting
+         */
+
+        document
+            .querySelectorAll(
+                '[data-sort]'
+            )
+            .forEach(
+                button => {
+
+                    button.addEventListener(
+                        'click',
+                        () => {
+
+                            document
+                                .querySelectorAll(
+                                    '[data-sort]'
+                                )
+                                .forEach(
+                                    item => {
+
+                                        item.classList.remove(
+                                            'active'
+                                        );
+
+                                    }
+                                );
+
+
+                            button.classList.add(
+                                'active'
+                            );
+
+
+                            state.currentSort =
+                                button.dataset.sort;
+
+
+                            renderProductsForCurrentCategory();
+
+                        }
+                    );
+
+                }
+            );
+
+
+        /*
+         * Favorites button
+         */
+
+        document
+            .getElementById(
+                'favoritesButton'
+            )
+            .addEventListener(
+                'click',
+                () => {
+
+                    navigate(
+                        'favorites'
+                    );
+
+                }
+            );
+
+
+        /*
+         * Notifications button
+         */
+
+        document
+            .getElementById(
+                'userNotificationButton'
+            )
+            .addEventListener(
+                'click',
+                () => {
+
+                    navigate(
+                        'notifications'
+                    );
+
+                }
+            );
+
+
+        /*
+         * Header actions
+         */
+
+        document
+            .getElementById(
+                'showAllCategories'
+            )
+            .addEventListener(
+                'click',
+                () => {
+
+                    navigate(
+                        'categories'
+                    );
+
+                }
+            );
+
+
+        document
+            .getElementById(
+                'showAllNewProducts'
+            )
+            .addEventListener(
+                'click',
+                () => {
+
+                    state.currentCategory =
+                        null;
+
+                    state.searchQuery =
+                        '';
+
+                    navigate(
+                        'products'
+                    );
+
+                    renderProductsForCurrentCategory();
+
+                }
+            );
+
+
+        document
+            .getElementById(
+                'showAllOffers'
+            )
+            .addEventListener(
+                'click',
+                () => {
+
+                    navigate(
+                        'offers'
+                    );
+
+                }
+            );
+
+
+        /*
+         * زر رجوع تفاصيل المنتج
+         */
+
+        document
+            .getElementById(
+                'productDetailsBack'
+            )
+            .addEventListener(
+                'click',
+                () => {
+
+                    navigate(
+                        'products'
+                    );
+
+                }
+            );
+
+
+        /*
+         * Share product
+         */
+
+        document
+            .getElementById(
+                'productDetailsShare'
+            )
+            .addEventListener(
+                'click',
+                () => {
+
+                    if (
+                        state.currentProduct
+                    ) {
+
+                        shareProduct(
+                            state.currentProduct
+                        );
+
+                    }
+
+                }
+            );
+
+
+        async function shareProduct(
+            product
+        ) {
+
+            const text =
+                `${product.name} - ${formatPrice(
+                    getPrice(product)
+                )}`;
+
+
+            try {
+
+                if (
+                    navigator.share
+                ) {
+
+                    await navigator.share({
+                        title:
+                            product.name,
+                        text
+                    });
+
+                } else {
+
+                    await navigator.clipboard.writeText(
+                        text
+                    );
+
+                    showUserToast(
+                        'تم نسخ بيانات المنتج.',
+                        'success'
+                    );
+
+                }
+
+            } catch {
+                // المستخدم أغلق المشاركة.
+            }
+
+        }
+
+
+        /*
+         * WhatsApp
+         */
+
+        function openWhatsAppForProduct(
+            product
+        ) {
+
+            const message =
+                encodeURIComponent(
+                    `مرحباً، أريد الاستفسار عن المنتج: ${product.name}`
+                );
+
+
+            /*
+             * رقم الواتساب يمكن تحميله من store_info
+             * لاحقاً من Firebase.
+             */
+
+            const url =
+                `https://wa.me/?text=${message}`;
+
+
+            window.open(
+                url,
+                '_blank',
+                'noopener'
+            );
+
+        }
+
+
+        /*
+         * Toast
+         */
+
+        function showUserToast(
+            message,
+            type = 'info'
+        ) {
+
+            const container =
+                document.getElementById(
+                    'userToastContainer'
+                );
+
+
+            const toast =
+                document.createElement(
+                    'div'
+                );
+
+
+            toast.className =
+                `toast toast-${type}`;
+
+
+            toast.innerHTML = `
+
+                <div class="toast-icon">
+                    ${
+                        type === 'success'
+                            ? '✓'
+                            : type === 'danger'
+                                ? '!'
+                                : 'i'
+                    }
+                </div>
+
+                <div class="toast-message">
+                    ${escapeHtml(message)}
+                </div>
+
+            `;
+
+
+            container.appendChild(
+                toast
+            );
+
+
+            setTimeout(
+                () => {
+
+                    toast.classList.add(
+                        'toast-removing'
+                    );
+
+
+                    setTimeout(
+                        () => {
+                            toast.remove();
+                        },
+                        250
+                    );
+
+                },
+                3500
+            );
+
+        }
+
+
+        /*
+         * Helpers
+         */
+
+        function formatPrice(
+            value
+        ) {
+
+            const number =
+                Number(value || 0);
+
+
+            return new Intl.NumberFormat(
+                'ar-EG',
+                {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2
+                }
+            ).format(number) +
+                ' ج.م';
+
+        }
+
+
+        function getPrice(
+            product
+        ) {
+
+            if (
+                Number(
+                    product.discountPrice || 0
+                ) > 0
+            ) {
+
+                return Number(
+                    product.discountPrice
+                );
+
+            }
+
+
+            return Number(
+                product.price || 0
+            );
+
+        }
+
+
+        function getTimestamp(
+            value
+        ) {
+
+            if (!value) {
+                return 0;
+            }
+
+
+            if (
+                typeof value.toMillis ===
+                'function'
+            ) {
+
+                return value.toMillis();
+
+            }
+
+
+            if (
+                value.seconds
+            ) {
+
+                return Number(
+                    value.seconds
+                ) * 1000;
+
+            }
+
+
+            const timestamp =
+                new Date(
+                    value
+                ).getTime();
+
+
+            return Number.isNaN(
+                timestamp
+            )
+                ? 0
+                : timestamp;
+
+        }
+
+
+        function sanitizePhone(
+            value
+        ) {
+
+            return String(value)
+                .replace(
+                    /[^\d]/g,
+                    ''
+                );
+
+        }
+
+
+        function truncate(
+            value,
+            length
+        ) {
+
+            const text =
+                String(value || '');
+
+
+            if (
+                text.length <=
+                length
+            ) {
+
+                return text;
+
+            }
+
+
+            return (
+                text.slice(
+                    0,
+                    length
+                ) +
+                '...'
+            );
+
+        }
+
+
+        function escapeHtml(
+            value
+        ) {
+
+            return String(
+                value ?? ''
+            )
+                .replaceAll(
+                    '&',
+                    '&amp;'
+                )
+                .replaceAll(
+                    '<',
+                    '&lt;'
+                )
+                .replaceAll(
+                    '>',
+                    '&gt;'
+                )
+                .replaceAll(
+                    '"',
+                    '&quot;'
+                )
+                .replaceAll(
+                    "'",
+                    '&#039;'
+                );
+
+        }
+
+
+        /*
+         * Home counters
+         */
+
+        function updateHomeCounters() {
+
+            const badge =
+                document.getElementById(
+                    'userNotificationBadge'
+                );
+
+
+            const count =
+                state.notifications.length;
+
+
+            badge.textContent =
+                String(
+                    count
+                );
+
+
+            badge.classList.toggle(
+                'hidden',
+                count === 0
+            );
+
+        }
+
+
+        /*
+         * Loader
+         */
+
+        async function initializeUserApp() {
+
+            loadFavorites();
+
+
+            /*
+             * انتظار بسيط لإظهار الـanimation
+             * بشكل أنيق عند فتح التطبيق.
+             */
+
+            await new Promise(
+                resolve =>
+                    setTimeout(
+                        resolve,
+                        900
+                    )
+            );
+
+
+            userLoader.classList.add(
+                'hidden'
+            );
+
+
+            userApp.classList.remove(
+                'hidden'
+            );
+
+
+            try {
+
+                await loadStoreData();
+
+            } catch (error) {
+
+                console.error(
+                    'Store loading error:',
+                    error
+                );
+
+
+                showUserToast(
+                    'تعذر تحميل بيانات المتجر حالياً.',
+                    'danger'
+                );
+
+            }
+
+        }
+
+
+        /*
+         * زر إشعارات FCM أثناء فتح التطبيق.
+         */
+
+        async function initializeNotifications() {
+
+            if (!FirebaseAPI) {
+                return;
+            }
+
+
+            try {
+
+                const token =
+                    await FirebaseAPI
+                        .requestNotificationPermission();
+
+
+                if (token) {
+
+                    console.log(
+                        'FCM token received.'
+                    );
+
+                    /*
+                     * في النسخة النهائية:
+                     * token يتخزن في users / devices.
+                     */
+
+                }
+
+
+                FirebaseAPI
+                    .listenForForegroundMessages(
+                        payload => {
+
+                            showUserToast(
+                                payload.notification?.title ||
+                                'إشعار جديد',
+                                'success'
+                            );
+
+                        }
+                    );
+
+            } catch (
+                error
+            ) {
+
+                console.warn(
+                    'Notifications initialization failed:',
+                    error
+                );
+
+            }
+
+        }
+
+
+        /*
+         * Browser back
+         */
+
+        window.addEventListener(
+            'popstate',
+            () => {
+
+                navigate(
+                    'home'
+                );
+
+            }
+        );
+
+
+        /*
+         * تشغيل التطبيق
+         */
+
+        window.addEventListener(
+            'DOMContentLoaded',
+            async () => {
+
+                /*
+                 * انتظر تحميل firebase.js
+                 */
+
+                let attempts =
+                    0;
+
+
+                while (
+                    !window.SarahStoreFirebase &&
+                    attempts < 40
+                ) {
+
+                    await new Promise(
+                        resolve =>
+                            setTimeout(
+                                resolve,
+                                100
+                            )
+                    );
+
+
+                    attempts++;
+
+                }
+
+
+                if (
+                    window.SarahStoreFirebase
+                ) {
+
+                    FirebaseAPI =
+                        window.SarahStoreFirebase;
+
+                }
+
+
+                await initializeUserApp();
+
+                await initializeNotifications();
+
+            }
+        );
+
+    </script>
+
+</body>
+</html>
